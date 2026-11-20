@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RouteController;
 use Illuminate\Support\Facades\Route;
 
@@ -13,13 +14,16 @@ Route::name('pages.')->prefix('pages')->group(function () {
 
     Route::get('/about-us', [RouteController::class, 'aboutUs'])->name('about-us');
 
-    Route::get('/add', [RouteController::class, 'add'])->name('add');
+    Route::middleware(['auth', 'can:manage-catalogue'])->group(function () {
+        Route::get('/add', [RouteController::class, 'add'])->name('add');
+        Route::post('/catalogue', [ProductController::class, 'store'])->name('products.store');
+    });
 
     Route::get('/catalogue', [RouteController::class, 'catalogue'])->name('catalogue');
 
     Route::get('/checkout', [RouteController::class, 'checkout'])->name('checkout');
 
-    Route::get('/detail', [RouteController::class, 'detail'])->name('detail');
+    Route::get('/detail/{product}', [RouteController::class, 'detail'])->name('detail');
 
     Route::get('/history', [RouteController::class, 'history'])->name('history');
 

@@ -17,6 +17,7 @@ test('a visitor can register and is logged in', function () {
         'email' => 'alya@example.com',
         'password' => 'secret-password',
         'password_confirmation' => 'secret-password',
+        'role' => User::ROLE_ADMIN,
     ]);
 
     $user = User::query()->where('email', 'alya@example.com')->firstOrFail();
@@ -25,6 +26,7 @@ test('a visitor can register and is logged in', function () {
     $this->assertAuthenticatedAs($user);
     $this->assertModelExists($user);
     expect(Hash::check('secret-password', $user->password))->toBeTrue();
+    expect($user->role)->toBe(User::ROLE_CUSTOMER);
 });
 
 test('registration validates required fields and a unique email', function () {

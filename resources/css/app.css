@@ -2,6 +2,22 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+body.lune-page {
+    color-scheme: dark;
+    background-color: #171412;
+    color: #f3efea;
+}
+
+.lune-page > .absolute {
+    display: none;
+}
+
+.lune-page .shadow-xl,
+.lune-page .shadow-2xl {
+    box-shadow: none;
+}
 
 @theme {
     --font-sans: 'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';

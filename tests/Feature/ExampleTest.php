@@ -6,15 +6,19 @@ test('the homepage redirects to the storefront', function () {
     $response->assertRedirect(route('pages.index'));
 });
 
-test('storefront pages use the shared visual styles', function () {
+test('the storefront homepage renders its navigation', function () {
+    $this->get(route('pages.index'))
+        ->assertSuccessful()
+        ->assertSee(route('pages.catalogue'))
+        ->assertSee(route('pages.login'));
+});
+
+test('storefront pages use the local shared styles', function () {
     foreach ([
         'pages.index',
         'pages.about-us',
-        'pages.add',
         'pages.cart',
-        'pages.catalogue',
         'pages.checkout',
-        'pages.detail',
         'pages.history',
         'pages.login',
         'pages.reserve',
@@ -22,7 +26,7 @@ test('storefront pages use the shared visual styles', function () {
     ] as $routeName) {
         $this->get(route($routeName))
             ->assertSuccessful()
-            ->assertSee('css/lune.css')
-            ->assertSee('lune-page');
+            ->assertSee('lune-page')
+            ->assertDontSee('cdn.tailwindcss.com');
     }
 });

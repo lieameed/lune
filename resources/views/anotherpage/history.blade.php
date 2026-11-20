@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LUNE - Order History</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="{{ asset('css/lune.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         @keyframes fadeInSlideSlow {
             0% { opacity: 0; transform: translateY(15px); }
@@ -26,33 +25,10 @@
     <div class="absolute top-10 left-10 w-[400px] h-[400px] border border-[#2D231E]/20 rounded-full pointer-events-none -z-10"></div>
     <div class="absolute bottom-10 right-10 w-[600px] h-[600px] border border-[#2D231E]/20 rounded-full pointer-events-none -z-10"></div>
 
-    <div class="lune-shell max-w-4xl mx-auto px-6 py-6 w-full flex flex-col justify-between flex-grow relative z-10">
+    <div class="lune-shell max-w-4xl mx-auto px-6 pt-5 pb-6 w-full flex flex-col justify-between flex-grow relative z-10">
         
         <!-- Navbar -->
-        <nav class="lune-nav flex items-center justify-between pb-4 mb-8 border-b border-[#2D231E] animate-fade-in-smooth delay-1">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-full border border-[#3D302A] flex items-center justify-center bg-[#241C18]">
-                    <span class="text-sm">L</span>
-                </div>
-            </div>
-
-            <div class="hidden md:flex items-center space-x-4 text-xs text-[#A09893]">
-                <a href="#" class="hover:text-white transition">Home</a>
-                <span class="text-[#3D302A]">|</span>
-                <a href="#" class="hover:text-white transition">Categories</a>
-                <span class="text-[#3D302A]">|</span>
-                <a href="#" class="hover:text-white transition">Search</a>
-                <span class="text-[#3D302A]">|</span>
-                <a href="#" class="text-white font-medium transition">History</a>
-                <span class="text-[#3D302A]">|</span>
-                <a href="#" class="hover:text-white transition">Cart</a>
-            </div>
-
-            <div class="flex items-center space-x-2">
-                <a href="{{ route('pages.login') }}" class="px-5 py-2 bg-[#EFECE6] text-[#1C1613] text-xs font-medium rounded-full hover:bg-white transition shadow-sm">Log-in</a>
-                <a href="{{ route('pages.signup') }}" class="px-5 py-2 bg-[#3A2E28] text-[#EFECE6] text-xs font-medium rounded-full border border-[#4D3E36] hover:bg-[#4D3E36] transition">Sign-Up</a>
-            </div>
-        </nav>
+        @include('components.storefront-navigation')
 
         <!-- Header Title -->
         <header class="mb-8 animate-fade-in-smooth delay-1">

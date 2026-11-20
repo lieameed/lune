@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LUNE - Login</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="{{ asset('css/lune.css') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         @keyframes fadeInSlideSlow {
             0% {
@@ -27,9 +25,6 @@
         .delay-1 { animation-delay: 0.1s; }
         .delay-2 { animation-delay: 0.2s; }
 
-        body {
-            font-family: 'Outfit', sans-serif;
-        }
     </style>
 </head>
 <body class="lune-page bg-[#120F0D] text-[#F3EFEA] antialiased min-h-screen flex items-center justify-center py-10 selection:bg-[#4E382A] selection:text-white relative overflow-x-hidden">
@@ -40,6 +35,7 @@
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#634832]/10 blur-[150px] rounded-full pointer-events-none -z-10"></div>
 
     <main class="w-full max-w-[460px] px-6 relative z-10">
+        <a href="{{ route('pages.index') }}" class="mb-5 inline-flex items-center gap-2 text-sm text-[#A89F95] transition hover:text-white">← Back to LUNE</a>
         <div class="bg-[#1A1512] border border-[#2A231F] rounded-3xl p-8 md:p-10 shadow-2xl animate-fade-in-smooth delay-1">
             <header class="text-center mb-8">
                 <h1 class="lune-title text-[28px] font-medium tracking-wide mb-1 text-[#F3EFEA]">Welcome Back to <span class="font-semibold">LUNƐ</span></h1>

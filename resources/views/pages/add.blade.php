@@ -1,124 +1,83 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LUNE - Add New Culinary Creation</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="{{ asset('css/lune.css') }}">
-    <style>
-
-        @keyframes fadeInSlideSlow {
-            0% {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .animate-fade-in-smooth {
-            animation: fadeInSlideSlow 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            opacity: 0;
-        }
-
-        .delay-1 { animation-delay: 0.1s; }
-        .delay-2 { animation-delay: 0.25s; }
-    </style>
+    <title>LUNE - Add menu item</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="lune-page bg-[#1C1613] text-[#F3EFEA] font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-[#4E382A] selection:text-white relative overflow-x-hidden">
+<body class="lune-page min-h-screen bg-[#171412] text-[#F3EFEA] antialiased">
+    <div class="lune-shell mx-auto w-full max-w-6xl px-5 py-5 md:px-8">
+        @include('components.storefront-navigation')
 
-    <div class="absolute top-16 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#634832]/15 blur-[140px] rounded-full pointer-events-none -z-10"></div>
-
-    <div class="lune-shell max-w-5xl mx-auto px-6 py-6 w-full flex flex-col justify-between flex-grow relative z-10">
-        
-        <nav class="lune-nav flex items-center justify-between py-2 mb-6 animate-fade-in-smooth delay-1">
-            <div class="flex items-center space-x-2">
-                <div class="w-10 h-10 rounded-full border border-[#4E413B] flex items-center justify-center bg-[#1A1512]">
-                    <span class="text-xs">L</span>
-                </div>
-                <span class="font-light tracking-widest text-sm uppercase">LUNE Admin</span>
-            </div>
-
-            <div class="hidden md:flex items-center space-x-6 text-sm text-[#A89F95]">
-                <a href="#" class="hover:text-white transition">Home</a>
-                <span class="text-[#3E342F]">|</span>
-                <a href="#" class="hover:text-white transition">Categories</a>
-                <span class="text-[#3E342F]">|</span>
-                <a href="#" class="text-white font-medium underline underline-offset-8">Add Item</a>
-                <span class="text-[#3E342F]">|</span>
-                <a href="#" class="hover:text-white transition">History</a>
-            </div>
-
-            <div class="flex items-center space-x-3">
-                <span class="text-xs text-[#D4C5B9] bg-[#1A1512] border border-[#2A231F] px-3 py-1.5 rounded-full">Chef Admin</span>
-            </div>
-        </nav>
-
-        <header class="mb-6 animate-fade-in-smooth delay-1">
-            <h1 class="lune-title text-2xl md:text-3xl font-light tracking-wide text-[#F3EFEA] mb-1">
-                Add New Culinary Creation
-            </h1>
-            <p class="text-xs text-[#A89F95]">
-                Masukkan detail menu pastry atau makanan baru untuk ditampilkan ke katalog utama.
-            </p>
+        <header class="mb-8 max-w-2xl">
+            <p class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-[#A89F95]">Owner workspace</p>
+            <h1 class="lune-title mb-3 font-serif text-3xl font-medium md:text-4xl">Publish a menu item</h1>
+            <p class="text-sm leading-6 text-[#A89F95]">Add a product to the public catalogue. It will be visible as soon as it is published.</p>
         </header>
 
-        <main class="bg-[#1A1512] border border-[#2A231F] rounded-3xl p-6 md:p-8 shadow-2xl mb-8 animate-fade-in-smooth delay-2">
-            <form action="#" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                
-                <div class="flex flex-col space-y-5">
-                    
-                    <div>
-                        <label class="block text-xs uppercase tracking-wider text-[#D4C5B9] mb-2 font-medium">Recipe / Product Name</label>
-                        <input type="text" placeholder="e.g. Valrhona Chocolate Croissant" class="w-full bg-[#120F0D] border border-[#2A231F] rounded-xl px-4 py-3 text-xs text-[#F3EFEA] placeholder-[#5C524A] focus:outline-none focus:border-[#4E413B] transition">
-                    </div>
+        <main class="mb-12 rounded-2xl border border-[#3A302B] bg-[#201B18] p-5 md:p-8">
+            <form action="{{ route('pages.products.store') }}" method="POST" enctype="multipart/form-data" class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                @csrf
 
-                    <div>
-                        <label class="block text-xs uppercase tracking-wider text-[#D4C5B9] mb-2 font-medium">Category</label>
-                        <select class="w-full bg-[#120F0D] border border-[#2A231F] rounded-xl px-4 py-3 text-xs text-[#F3EFEA] focus:outline-none focus:border-[#4E413B] transition">
-                            <option value="" disabled selected>Select pastry category</option>
-                            <option value="viennoiserie">Viennoiserie</option>
-                            <option value="tarts">Artisan Tarts</option>
-                            <option value="cakes">Signature Cakes</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs uppercase tracking-wider text-[#D4C5B9] mb-2 font-medium">Price (USD / IDR)</label>
-                        <input type="text" placeholder="e.g. $5.50" class="w-full bg-[#120F0D] border border-[#2A231F] rounded-xl px-4 py-3 text-xs text-[#F3EFEA] placeholder-[#5C524A] focus:outline-none focus:border-[#4E413B] transition">
-                    </div>
-
+                <div>
+                    <label for="name" class="mb-2 block text-sm font-medium text-[#F3EFEA]">Product name</label>
+                    <input id="name" name="name" type="text" value="{{ old('name') }}" maxlength="120" required
+                        class="w-full rounded-lg border border-[#493C35] bg-[#171412] px-4 py-3 text-sm text-[#F3EFEA] placeholder-[#81766F] focus:border-[#A8907D] focus:outline-none"
+                        placeholder="e.g. Almond croissant">
+                    @error('name') <p class="mt-2 text-sm text-red-300">{{ $message }}</p> @enderror
                 </div>
 
-                <div class="flex flex-col justify-between space-y-5">
- 
-                    <div>
-                        <label class="block text-xs uppercase tracking-wider text-[#D4C5B9] mb-2 font-medium">Description</label>
-                        <textarea rows="3" placeholder="Tuliskan deskripsi rasa, bahan utama, atau keunggulan menu ini..." class="w-full bg-[#120F0D] border border-[#2A231F] rounded-xl px-4 py-3 text-xs text-[#F3EFEA] placeholder-[#5C524A] focus:outline-none focus:border-[#4E413B] transition resize-none"></textarea>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs uppercase tracking-wider text-[#D4C5B9] mb-2 font-medium">Recipe Image</label>
-                        <div class="w-full h-32 bg-[#120F0D] border-2 border-dashed border-[#2A231F] hover:border-[#4E413B] rounded-2xl flex flex-col items-center justify-center cursor-pointer transition group">
-                            <div class="w-8 h-8 rounded-full bg-[#1A1512] border border-[#2A231F] flex items-center justify-center text-sm mb-1 group-hover:scale-110 transition text-[#D4C5B9]">+</div>
-                            <span class="text-[11px] text-[#A89F95]">Click to upload or drag image</span>
-                        </div>
-                    </div>
-
+                <div>
+                    <label for="category" class="mb-2 block text-sm font-medium text-[#F3EFEA]">Category</label>
+                    <input id="category" name="category" type="text" value="{{ old('category') }}" maxlength="80" required
+                        class="w-full rounded-lg border border-[#493C35] bg-[#171412] px-4 py-3 text-sm text-[#F3EFEA] placeholder-[#81766F] focus:border-[#A8907D] focus:outline-none"
+                        placeholder="e.g. Croissants">
+                    @error('category') <p class="mt-2 text-sm text-red-300">{{ $message }}</p> @enderror
                 </div>
 
-                <div class="md:col-span-2 flex items-center justify-end space-x-4 pt-4 border-t border-[#2A231F]">
-                    <a href="#" class="px-6 py-2.5 text-xs font-medium border border-[#4E413B] text-[#F3EFEA] rounded-full hover:bg-[#120F0D] transition">Cancel</a>
-                    <button type="submit" class="px-7 py-2.5 bg-[#4E382A] hover:bg-[#5D4333] text-[#F3EFEA] text-xs uppercase tracking-wider rounded-full transition shadow-md">Publish Recipe</button>
+                <div>
+                    <label for="price" class="mb-2 block text-sm font-medium text-[#F3EFEA]">Price (IDR)</label>
+                    <input id="price" name="price" type="number" value="{{ old('price') }}" min="0" max="99999999.99" step="0.01" required
+                        class="w-full rounded-lg border border-[#493C35] bg-[#171412] px-4 py-3 text-sm text-[#F3EFEA] placeholder-[#81766F] focus:border-[#A8907D] focus:outline-none"
+                        placeholder="45000">
+                    @error('price') <p class="mt-2 text-sm text-red-300">{{ $message }}</p> @enderror
                 </div>
 
+                <div>
+                    <label for="image" class="mb-2 block text-sm font-medium text-[#F3EFEA]">Product photo <span class="font-normal text-[#A89F95]">(optional)</span></label>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <input id="image" name="image" type="file" accept=".jpg,.jpeg,.png,.webp" aria-describedby="image-hint"
+                            class="peer sr-only">
+                        <label for="image" class="inline-flex cursor-pointer items-center rounded-lg border border-[#5C4335] bg-[#2A211C] px-4 py-3 text-sm font-medium text-[#F3EFEA] transition hover:border-[#A8907D] hover:bg-[#342922] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#E8DCC4]">
+                            Choose a photo
+                        </label>
+                        <span id="image-name" aria-live="polite" class="text-sm text-[#A89F95]">No photo selected</span>
+                    </div>
+                    <p id="image-hint" class="mt-2 text-xs text-[#81766F]">Click to choose a JPG, PNG, or WebP image.</p>
+                    <img id="image-preview" alt="Selected product photo preview" class="mt-3 hidden max-h-56 rounded-lg border border-[#3A302B] object-contain">
+                    @error('image') <p class="mt-2 text-sm text-red-300">{{ $message }}</p> @enderror
+                </div>
+
+                <div class="md:col-span-2">
+                    <label for="description" class="mb-2 block text-sm font-medium text-[#F3EFEA]">Description</label>
+                    <textarea id="description" name="description" rows="4" maxlength="2000" required
+                        class="w-full rounded-lg border border-[#493C35] bg-[#171412] px-4 py-3 text-sm text-[#F3EFEA] placeholder-[#81766F] focus:border-[#A8907D] focus:outline-none"
+                        placeholder="Describe the flavour, ingredients, or serving size.">{{ old('description') }}</textarea>
+                    @error('description') <p class="mt-2 text-sm text-red-300">{{ $message }}</p> @enderror
+                </div>
+
+                <label for="is_new" class="flex items-start gap-3 text-sm text-[#D4C5B9] md:col-span-2">
+                    <input id="is_new" name="is_new" type="checkbox" value="1" @checked(old('is_new')) class="mt-0.5 accent-[#A8907D]">
+                    <span>Mark this as a new menu item</span>
+                </label>
+
+                <div class="flex flex-wrap items-center justify-end gap-3 border-t border-[#3A302B] pt-5 md:col-span-2">
+                    <a href="{{ route('pages.catalogue') }}" class="rounded-md border border-[#5C4335] px-5 py-2.5 text-sm text-[#F3EFEA] transition hover:bg-[#2A211C]">Cancel</a>
+                    <button type="submit" class="rounded-md bg-[#E8DCC4] px-5 py-2.5 text-sm font-semibold text-[#171412] transition hover:bg-white">Publish to catalogue</button>
+                </div>
             </form>
         </main>
-
     </div>
-
 </body>
 </html>

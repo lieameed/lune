@@ -6,8 +6,7 @@
     <title>Your Cart - Lune Bakery</title>
 
     <!-- Tailwind CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="{{ asset('css/lune.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
         ::-webkit-scrollbar { width: 8px; }
@@ -19,29 +18,10 @@
 <body class="lune-page bg-[#1C1816] text-[#E8D8CE] antialiased">
 
     <!-- Container Utama -->
-    <div class="lune-shell max-w-7xl mx-auto px-6 py-8">
+    <div class="lune-shell max-w-7xl mx-auto px-6 pt-5 pb-8">
 
         <!-- HEADER / NAVBAR -->
-        <nav class="lune-nav flex justify-between items-center mb-10 border-b border-[#3A302B] pb-6">
-            <div class="flex items-center gap-2">
-                <div class="w-12 h-12 rounded-full border border-[#D5C5B5] flex items-center justify-center">
-                    <span class="text-xl">L</span>
-                </div>
-            </div>
-            
-            <div class="hidden md:flex space-x-10 text-sm text-[#A89F98]">
-                <a href="#" class="hover:text-[#D5C5B5] pb-1">Home</a>
-                <a href="#" class="hover:text-[#D5C5B5] pb-1">Categories</a>
-                <a href="#" class="hover:text-[#D5C5B5] pb-1">Search</a>
-                <a href="#" class="hover:text-[#D5C5B5] pb-1">History</a>
-                <a href="#" class="border-b border-[#D5C5B5] text-[#D5C5B5] pb-1">Cart</a>
-            </div>
-
-            <div class="flex gap-4">
-                <a href="{{ route('pages.login') }}" class="bg-[#EBE2D5] text-[#1C1816] px-6 py-2 rounded-md font-semibold text-sm">Log-In</a>
-                <a href="{{ route('pages.signup') }}" class="bg-[#5C4535] text-[#EBE2D5] px-6 py-2 rounded-md font-semibold text-sm">Sign-Up</a>
-            </div>
-        </nav>
+        @include('components.storefront-navigation')
 
         <!-- Title & Select All -->
         <div class="mb-8 border-b border-[#3A302B] pb-4">
