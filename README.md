@@ -1,223 +1,166 @@
-# Projek Web Lune Bakery 🥐
+# LUNE Bakery 🥐
 
----
+LUNE adalah aplikasi web toko bakery yang dibuat dengan Laravel. Pengunjung dapat melihat menu, mengelola keranjang, dan mencoba alur checkout. Admin dapat memublikasikan produk melalui halaman khusus.
 
-# Installation Guide
+> **Catatan demo:** Checkout tidak memproses pembayaran sungguhan. Riwayat pesanan disimpan di session, bukan sebagai data order permanen. Formulir custom order menampilkan konfirmasi, tetapi belum menyimpan permintaan ke database atau mengirim email.
 
-Clone repository ini:
+## Fitur
+
+- **Halaman toko:** Beranda, cerita LUNE, katalog, filter kategori, dan detail produk.
+- **Akun:** Registrasi, login, dan logout. Pengunjung tetap dapat melihat menu, menggunakan keranjang, dan checkout.
+- **Keranjang:** Tambah, ubah jumlah, dan hapus produk. Jumlah setiap produk dibatasi 1–99.
+- **Checkout demo:** Pilih metode pembayaran dan lihat ringkasan konfirmasi; tidak ada pembayaran atau tagihan sungguhan.
+- **Riwayat pesanan:** Menampilkan maksimal 20 pesanan terakhir yang tersimpan di session browser saat ini; bukan riwayat permanen yang terhubung ke akun.
+- **Custom order:** Mengirim detail pesanan kue khusus dengan validasi nomor telepon Indonesia dan tanggal minimal tiga hari sebelumnya. Konfirmasi hanya berupa preview.
+- **Publikasi produk oleh admin:** Nama, kategori, deskripsi, harga, dan foto produk wajib diisi. Foto yang diterima JPG, JPEG, PNG, atau WebP dengan ukuran maksimal 4 MB.
+
+## Teknologi
+
+- PHP 8.3+
+- Laravel 13
+- MySQL
+- Tailwind CSS 4
+- Vite 8
+- Pest 5
+
+## Instalasi Lokal
+
+Pastikan PHP, Composer, Node.js/npm, dan MySQL sudah tersedia.
 
 ```bash
 git clone https://github.com/lieameed/lune.git
-
-```
-
-Masuk ke direktori projek:
-
-```bash
 cd lune
-
 ```
 
-Install dependensi PHP & Node.js, lalu jalankan server:
+Di Windows PowerShell, salin konfigurasi contoh jika `.env` belum ada:
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Lalu instal dependensi dan buat application key:
 
 ```bash
 composer install
 npm install
-npm run dev
-php artisan serve
-
+php artisan key:generate
 ```
 
----
+### Konfigurasi Database
 
-# Installing The Database
+Buat database MySQL, misalnya `toko_kue`:
 
-* Buka `.env` dan atur konfigurasi database:
+```sql
+CREATE DATABASE toko_kue CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+Atur koneksi database di `.env`:
 
 ```env
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=lune
+DB_DATABASE=toko_kue
 DB_USERNAME=root
 DB_PASSWORD=
-
 ```
 
-* Buat database bernama `lune` di PhpMyAdmin
-* Jalankan migrasi database:
+Jalankan migrasi dan data demo, lalu siapkan penyimpanan foto:
 
 ```bash
-php artisan migrate
-
+php artisan migrate --seed
+php artisan storage:link
 ```
 
----
+Seeder membuat akun admin demo berikut dengan password awal `password`. Gunakan hanya untuk pengembangan lokal; jangan jalankan seeder ini di production.
 
-# Project Structure
+| Nama | Email |
+|---|---|
+| Lieameed | `lieameed@lune.test` |
+| Maru | `maru@lune.test` |
+| Mikel | `mikel@lune.test` |
+
+### Menjalankan Aplikasi
+
+Buka dua terminal dari direktori proyek. Jalankan server Laravel di terminal pertama:
 
 ```bash
-LUNE/
-├── .agents/
-├── app/
-│   ├── Http/
-│   │   └── Controllers/
-│   │       ├── Controller.php
-│   │       └── RouteController.php
-│   ├── Models/
-│   │   └── User.php
-│   └── Providers/
-│       └── AppServiceProvider.php
-├── bootstrap/
-│   ├── cache/
-│   │   ├── .gitignore
-│   │   ├── packages.php
-│   │   └── services.php
-│   ├── app.php
-│   └── providers.php
-├── config/
-│   ├── app.php
-│   ├── auth.php
-│   ├── cache.php
-│   ├── database.php
-│   ├── filesystems.php
-│   ├── logging.php
-│   ├── mail.php
-│   ├── queue.php
-│   ├── services.php
-│   └── session.php
-├── database/
-├── node_modules/
-├── public/
-│   ├── build/
-│   ├── img/
-│   ├── .htaccess
-│   ├── favicon.ico
-│   ├── fonts-manifest.dev.json
-│   ├── hot
-│   ├── index.php
-│   └── robots.txt
-├── resources/
-│   ├── css/
-│   │   └── app.css
-│   ├── js/
-│   │   └── app.js
-│   └── views/
-│       ├── anotherpage/
-│       ├── pages/
-│       │   ├── about-us.blade.php
-│       │   ├── add.blade.php
-│       │   ├── cart.blade.php
-│       │   ├── catalogue.blade.php
-│       │   ├── check-out.blade.php
-│       │   ├── detail.blade.php
-│       │   ├── history.blade.php
-│       │   ├── index.blade.php
-│       │   ├── login.blade.php
-│       │   ├── reserve.blade.php
-│       │   └── sign-up.blade.php
-│       └── welcome.blade.php
-├── routes/
-│   ├── console.php
-│   └── web.php
-├── storage/
-│   ├── app/
-│   ├── framework/
-│   └── logs/
-├── tests/
-├── vendor/
-├── .editorconfig
-├── .env
-├── .env.example
-├── .gitattributes
-├── .gitignore
-├── .npmrc
-├── AGENTS.md
-├── artisan
-├── boost.json
-├── composer.json
-├── composer.lock
-├── package-lock.json
-├── package.json
-├── phpunit.xml
-├── README.md
-└── vite.config.js
-
+php artisan serve
 ```
 
-# Key Features ✨
+Jalankan Vite di terminal kedua:
 
-* **Secure User Authentication:** Fitur registrasi dan login pelanggan untuk melacak riwayat pemesanan dan reservasi.
-* **Artisan Bakery Catalogue:** Tampilan katalog produk roti, kue, pastry, dan minuman yang rapi serta responsif.
-* **Reservation System:** Fitur reservasi meja atau pesanan khusus langsung dari aplikasi web.
-* **Interactive Shopping Cart & Checkout:** Alur keranjang belanja dan checkout yang mulus untuk pemesanan produk secara langsung.
-* **Order History:** Melacak status riwayat pesanan yang telah dilakukan pengguna.
+```bash
+npm run dev
+```
 
----
+Buka URL yang ditampilkan oleh `php artisan serve` di browser.
 
-# System Flow (Alur Sistem) 🔄
+Untuk membuat aset produksi:
 
-1. **Authentication Phase**
-* **Pengguna Baru:** Mengakses halaman `sign-up.blade.php` untuk mendaftarkan akun baru.
-* **Pengguna Terdaftar:** Masuk melalui `login.blade.php` untuk mengakses fitur keranjang, reservasi, dan riwayat pesanan.
+```bash
+npm run build
+```
 
+## Peran dan Alur Sistem
 
-2. **Exploring Bakery Catalogue**
-* Pengguna dapat menjelajahi halaman katalog (`catalogue.blade.php`) atau halaman utama (`index.blade.php`) untuk melihat varian roti dan pastry.
-* Melihat detail produk beserta harga dan deskripsi pada `detail.blade.php`.
+1. Pengunjung dapat membuka katalog, memfilter produk berdasarkan kategori, dan melihat detailnya.
+2. Pengunjung dapat memasukkan produk ke keranjang atau langsung memulai checkout dari detail produk.
+3. Checkout meminta nama, nomor telepon, alamat, dan metode pembayaran. Konfirmasi hanya simulasi; aplikasi tidak menghubungi payment gateway.
+4. Pesanan demo muncul di halaman **Orders** selama data session masih tersedia.
+5. Pengguna dapat mengirim permintaan custom order melalui halaman **Custom orders**. Saat ini permintaan tidak disimpan sebagai record permanen.
+6. Admin yang sudah login dapat membuka `/pages/add` untuk memublikasikan produk. Upload foto wajib divalidasi kembali oleh server.
 
+## Database Singkat
 
-3. **Ordering & Reservation Process**
-* **Pemesanan:** Memasukkan menu pilihan ke keranjang belanja (`cart.blade.php`) dan melanjutkan ke tahap pembayaran di `check-out.blade.php`.
-* **Reservasi:** Melakukan pemesanan tempat atau tanggal khusus melalui halaman reservasi (`reserve.blade.php`).
+- `users`: `id` adalah primary key; `email` memiliki unique constraint; `role` memiliki index non-unique.
+- `products`: `id` adalah primary key; `user_id` adalah foreign key ke `users.id` dengan cascade saat user dihapus; `category` memiliki index non-unique; `price` menggunakan `DECIMAL(10,2)`.
+- Data checkout/order dan custom order belum memiliki tabel khusus. Riwayat checkout saat ini disimpan dalam session, sedangkan custom order hanya menghasilkan pesan konfirmasi.
+- Kolom database `products.image_path` masih nullable untuk kompatibilitas data; endpoint publikasi produk mewajibkan upload foto melalui validasi aplikasi.
 
+## Struktur Proyek
 
-4. **Order History**
-* Pengguna dapat melihat daftar transaksi dan pemesanan yang pernah dilakukan pada halaman `history.blade.php`.
+```text
+app/
+├── Http/
+│   ├── Controllers/   # Auth, cart, custom order, produk, dan halaman
+│   └── Requests/      # Validasi form
+├── Models/            # User dan Product
+└── Providers/
+database/
+├── factories/
+├── migrations/
+└── seeders/
+resources/
+├── css/app.css
+├── js/app.js
+└── views/
+    ├── components/
+    └── pages/         # Beranda, katalog, detail, cart, checkout, history, dan lainnya
+routes/
+└── web.php
+tests/
+└── Feature/
+```
 
+## Menjalankan Test
 
+```bash
+php artisan test --compact
+```
 
----
+Suite test menggunakan SQLite in-memory; pastikan ekstensi PHP `pdo_sqlite` aktif.
 
-# Coding Languages & Tools 🌐 🔥 🥶
-<p align="left">
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
-  <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel" />
-</p>
+## Kontribusi
 
----
+Kontribusi untuk perbaikan bug dan pengembangan fitur dipersilakan. Buat branch terpisah, gunakan commit message yang jelas, dan ajukan Pull Request untuk direview.
 
-# Contributing
+## Lisensi
 
-Kami menerima kontribusi untuk perbaikan bug, pengembangan fitur baru, maupun peningkatan antarmuka (UI/UX) projek Lune Bakery.
+Metadata proyek mendeklarasikan lisensi MIT di `composer.json`.
 
-Cara Berkontribusi 🥐 👇 :
+## Anggota Kelompok
 
-* Fork repository ini.
-* Buat branch baru untuk fitur atau perbaikan bug kamu.
-* Commit perubahan dengan pesan yang jelas.
-* Push ke branch tersebut dan buat Pull Request.
-* Tunggu review sebelum dimerge.
-
-### Contribution Guidelines
-
-* Tulis kode yang bersih dan mudah dirawat.
-* Berikan dokumentasi singkat jika ada penambahan rute atau fitur baru.
-* Jaga komunikasi yang sopan dan kolaboratif.
-
----
-
-# License
-
-Project ini dilindungi di bawah lisensi MIT License.
-Bebas digunakan, dimodifikasi, dan didistribusikan kembali dengan mencantumkan kredit.
-
----
-
-# Group Members
 1. Marvin Alfredo
 2. Michael Leonardo
 3. Venan Sebastian Budianto
