@@ -10,18 +10,18 @@
     <div class="lune-shell mx-auto w-full max-w-6xl px-5 py-5 md:px-8">
         @include('components.storefront-navigation')
 
-        <header class="mb-8 border-b border-[#3A302B] pb-5">
+        <header class="mb-8 border-b border-[#3A302B] pb-5 animate-fade-in-smooth delay-2">
             <p class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-[#A89F95]">Your selection</p>
             <h1 class="lune-title font-serif text-3xl font-medium md:text-4xl">Your cart</h1>
         </header>
 
         @if (session('status'))
-            <p role="status" class="mb-6 rounded-lg border border-[#5C4335] bg-[#201B18] px-4 py-3 text-sm text-[#E8DCC4]">{{ session('status') }}</p>
+            <p role="status" class="mb-6 rounded-lg border border-[#5C4335] bg-[#201B18] px-4 py-3 text-sm text-[#E8DCC4] animate-fade-in-smooth delay-3">{{ session('status') }}</p>
         @endif
 
         <main class="mb-12">
             @if ($cartItems === [])
-                <section class="rounded-2xl border border-[#3A302B] bg-[#201B18] px-6 py-16 text-center">
+                <section class="rounded-2xl border border-[#3A302B] bg-[#201B18] px-6 py-16 text-center animate-fade-in-smooth delay-3">
                     <h2 class="font-serif text-2xl text-[#F3EFEA]">Your cart is empty</h2>
                     <p class="mt-3 text-sm text-[#A89F95]">Find something freshly baked to add to your order.</p>
                     <a href="{{ route('pages.catalogue') }}" class="mt-6 inline-flex rounded-lg bg-[#E8DCC4] px-5 py-3 text-sm font-semibold text-[#171412] transition hover:bg-white">Browse the menu</a>
@@ -30,7 +30,7 @@
                 <div class="grid gap-8 lg:grid-cols-3">
                     <section aria-label="Cart items" class="space-y-5 lg:col-span-2">
                         @foreach ($cartItems as $item)
-                            <article class="flex flex-col gap-5 rounded-2xl border border-[#3A302B] bg-[#201B18] p-5 sm:flex-row">
+                            <article class="flex flex-col gap-5 rounded-2xl border border-[#3A302B] bg-[#201B18] p-5 sm:flex-row animate-fade-in-smooth delay-3">
                                 <a href="{{ route('pages.detail', $item['product']) }}" class="block shrink-0 overflow-hidden rounded-xl border border-[#3A302B] bg-[#171412] sm:w-48">
                                     @if ($item['product']->image_path)
                                         <img src="{{ asset('storage/'.$item['product']->image_path) }}" alt="{{ $item['product']->name }}" data-product-image class="h-48 w-full object-contain sm:h-full">
@@ -79,7 +79,7 @@
                         @endforeach
                     </section>
 
-                    <aside class="h-fit rounded-2xl border border-[#3A302B] bg-[#201B18] p-6 lg:sticky lg:top-8">
+                    <aside class="h-fit rounded-2xl border border-[#3A302B] bg-[#201B18] p-6 lg:sticky lg:top-8 animate-fade-in-smooth delay-4">
                         <h2 class="font-serif text-2xl text-[#F3EFEA]">Order summary</h2>
                         <div class="mt-6 space-y-3 border-b border-dashed border-[#5C504A] pb-6 text-sm text-[#A89F95]">
                             @foreach ($cartItems as $item)

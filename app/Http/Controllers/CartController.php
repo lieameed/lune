@@ -160,6 +160,21 @@ class CartController extends Controller
             'payment_method' => $request->validated('payment_method'),
             'total' => $this->subtotal($checkoutItems),
         ];
+        $orderHistory = $request->session()->get('order_history', []);
+        $orderHistory = is_array($orderHistory) ? $orderHistory : [];
+        array_unshift($orderHistory, [
+            'number' => $orderConfirmation['number'],
+            'full_name' => $orderConfirmation['full_name'],
+            'payment_method' => $orderConfirmation['payment_method'],
+            'total' => $orderConfirmation['total'],
+            'placed_at' => now()->format('M j, Y \a\t g:i A'),
+            'items' => array_map(fn (array $item): array => [
+                'name' => $item['product']->name,
+                'quantity' => $item['quantity'],
+                'line_total' => $item['lineTotal'],
+            ], $checkoutItems),
+        ]);
+        $request->session()->put('order_history', array_slice($orderHistory, 0, 20));
 
         if (($checkout['source'] ?? null) === 'cart') {
             $this->removePurchasedQuantities($request, $checkoutItems);

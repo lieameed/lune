@@ -23,7 +23,7 @@
     <div class="absolute top-10 left-10 w-[400px] h-[400px] border border-[#2D231E]/20 rounded-full pointer-events-none -z-10"></div>
     <div class="absolute bottom-10 right-10 w-[500px] h-[500px] border border-[#2D231E]/20 rounded-full pointer-events-none -z-10"></div>
 
-    <div class="lune-shell max-w-5xl mx-auto px-6 pt-5 pb-6 w-full flex flex-col justify-between flex-grow relative z-10">
+    <div class="lune-shell mx-auto flex w-full max-w-6xl flex-grow flex-col justify-between px-5 pt-5 pb-6 relative z-10 md:px-8">
 
         @include('components.storefront-navigation')
 
@@ -33,7 +33,7 @@
             </h1>
         </header>
 
-        <main class="bg-[#2A211C] border border-[#3A2E28] rounded-2xl p-6 md:p-10 shadow-2xl mb-10 animate-fade-in-smooth delay-2">
+        <main class="bg-[#201B18] border border-[#3A2E28] rounded-2xl p-6 md:p-10 shadow-2xl mb-10 animate-fade-in-smooth delay-2">
             
             <div class="mb-6 pb-4 border-b border-[#3A2E28]">
                 <h2 class="text-sm font-semibold tracking-wide text-white">Event & Contact Details</h2>

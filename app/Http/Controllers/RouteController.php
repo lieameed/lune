@@ -58,7 +58,11 @@ class RouteController extends Controller
 
     public function history(): View
     {
-        return view('pages.history');
+        $orders = session('order_history', []);
+
+        return view('pages.history', [
+            'orders' => is_array($orders) ? $orders : [],
+        ]);
     }
 
     public function add(): View

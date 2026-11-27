@@ -45,16 +45,16 @@
                 </div>
 
                 <div>
-                    <label for="image" class="mb-2 block text-sm font-medium text-[#F3EFEA]">Product photo <span class="font-normal text-[#A89F95]">(optional)</span></label>
+                    <label for="image" class="mb-2 block text-sm font-medium text-[#F3EFEA]">Product photo <span class="font-normal text-[#A89F95]">(required)</span></label>
                     <div class="flex flex-wrap items-center gap-3">
-                        <input id="image" name="image" type="file" accept=".jpg,.jpeg,.png,.webp" aria-describedby="image-hint"
+                        <input id="image" name="image" type="file" accept=".jpg,.jpeg,.png,.webp" aria-describedby="image-hint" required
                             class="peer sr-only">
                         <label for="image" class="inline-flex cursor-pointer items-center rounded-lg border border-[#5C4335] bg-[#2A211C] px-4 py-3 text-sm font-medium text-[#F3EFEA] transition hover:border-[#A8907D] hover:bg-[#342922] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#E8DCC4]">
                             Choose a photo
                         </label>
                         <span id="image-name" aria-live="polite" class="text-sm text-[#A89F95]">No photo selected</span>
                     </div>
-                    <p id="image-hint" class="mt-2 text-xs text-[#81766F]">Click to choose a JPG, PNG, or WebP image.</p>
+                    <p id="image-hint" class="mt-2 text-xs text-[#81766F]">Choose a required JPG, PNG, or WebP image.</p>
                     <img id="image-preview" alt="Selected product photo preview" class="mt-3 hidden max-h-56 rounded-lg border border-[#3A302B] object-contain">
                     @error('image') <p class="mt-2 text-sm text-red-300">{{ $message }}</p> @enderror
                 </div>

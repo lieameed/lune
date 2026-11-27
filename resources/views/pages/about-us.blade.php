@@ -33,7 +33,7 @@
 
     <div class="absolute top-16 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#634832]/15 blur-[140px] rounded-full pointer-events-none -z-10"></div>
 
-    <div class="lune-shell max-w-6xl mx-auto px-6 pt-5 pb-6 w-full flex flex-col justify-between flex-grow relative z-10">
+    <div class="lune-shell mx-auto flex w-full max-w-6xl flex-grow flex-col justify-between px-5 pt-5 pb-6 relative z-10 md:px-8">
         
         @include('components.storefront-navigation')
 

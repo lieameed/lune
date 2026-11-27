@@ -1,58 +1,151 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# LUNE Bakery 🥐
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+LUNE adalah aplikasi web toko bakery yang dibuat dengan Laravel. Pengunjung dapat melihat menu, mengelola keranjang, dan mencoba alur checkout. Admin dapat memublikasikan produk melalui halaman khusus.
 
-## About Laravel
+> **Catatan demo:** Checkout tidak memproses pembayaran sungguhan. Riwayat pesanan disimpan di session, bukan sebagai data order permanen. Formulir custom order menampilkan konfirmasi, tetapi belum menyimpan permintaan ke database atau mengirim email.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Halaman toko:** Beranda, cerita LUNE, katalog, filter kategori, dan detail produk.
+- **Akun:** Registrasi, login, dan logout. Pengunjung tetap dapat melihat menu, menggunakan keranjang, dan checkout.
+- **Keranjang:** Tambah, ubah jumlah, dan hapus produk. Jumlah setiap produk dibatasi 1–99.
+- **Checkout demo:** Pilih metode pembayaran dan lihat ringkasan konfirmasi; tidak ada pembayaran atau tagihan sungguhan.
+- **Riwayat pesanan:** Menampilkan maksimal 20 pesanan terakhir yang tersimpan di session browser saat ini; bukan riwayat permanen yang terhubung ke akun.
+- **Custom order:** Mengirim detail pesanan kue khusus dengan validasi nomor telepon Indonesia dan tanggal minimal tiga hari sebelumnya. Konfirmasi hanya berupa preview.
+- **Publikasi produk oleh admin:** Nama, kategori, deskripsi, harga, dan foto produk wajib diisi. Foto yang diterima JPG, JPEG, PNG, atau WebP dengan ukuran maksimal 4 MB.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Teknologi
 
-## Learning Laravel
+- PHP 8.3+
+- Laravel 13
+- MySQL
+- Tailwind CSS 4
+- Vite 8
+- Pest 5
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Instalasi Lokal
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Pastikan PHP, Composer, Node.js/npm, dan MySQL sudah tersedia.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/lieameed/lune.git
+cd lune
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Di Windows PowerShell, salin konfigurasi contoh jika `.env` belum ada:
 
-## Contributing
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Lalu instal dependensi dan buat application key:
 
-## Code of Conduct
+```bash
+composer install
+npm install
+php artisan key:generate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Konfigurasi Database
 
-## Security Vulnerabilities
+`.env.example` sudah menggunakan MySQL dengan nama database `toko_kue`. Pastikan `.env` memakai kredensial MySQL lokal yang benar. Database `toko_kue` harus sudah ada sebelum migrasi dijalankan; jika belum ada, buat satu kali melalui phpMyAdmin atau MySQL.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Jika database sudah tersedia, jalankan migrasi. Tambahkan `--seed` untuk membuat akun admin demo juga, lalu siapkan penyimpanan foto:
 
-## License
+```bash
+php artisan migrate --seed
+php artisan storage:link
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+`php artisan migrate` saja sudah cukup untuk membuat tabel, tetapi tidak membuat akun admin demo. Opsi `--seed` menjalankan `DatabaseSeeder` setelah migrasi. Untuk menjalankan seeder saja tanpa migrasi:
+
+```bash
+php artisan db:seed --class=DatabaseSeeder
+```
+
+Seeder membuat akun admin demo berikut dengan password awal `password`. Gunakan hanya untuk pengembangan lokal; jangan jalankan seeder ini di production.
+
+| Nama | Email |
+|---|---|
+| Lieameed | `lieameed@lune.test` |
+| Maru | `maru@lune.test` |
+| Mikel | `mikel@lune.test` |
+
+### Menjalankan Aplikasi
+
+Jalankan server Laravel, queue listener, dan Vite secara bersamaan:
+
+```bash
+composer run dev
+```
+
+Buka URL yang ditampilkan oleh Laravel di browser. Hentikan proses dengan `Ctrl+C`.
+
+Untuk membuat aset produksi:
+
+```bash
+npm run build
+```
+
+## Peran dan Alur Sistem
+
+1. Pengunjung dapat membuka katalog, memfilter produk berdasarkan kategori, dan melihat detailnya.
+2. Pengunjung dapat memasukkan produk ke keranjang atau langsung memulai checkout dari detail produk.
+3. Checkout meminta nama, nomor telepon, alamat, dan metode pembayaran. Konfirmasi hanya simulasi; aplikasi tidak menghubungi payment gateway.
+4. Pesanan demo muncul di halaman **Orders** selama data session masih tersedia.
+5. Pengguna dapat mengirim permintaan custom order melalui halaman **Custom orders**. Saat ini permintaan tidak disimpan sebagai record permanen.
+6. Admin yang sudah login dapat membuka `/pages/add` untuk memublikasikan produk. Upload foto wajib divalidasi kembali oleh server.
+
+## Database Singkat
+
+- `users`: `id` adalah primary key; `email` memiliki unique constraint; `role` memiliki index non-unique.
+- `products`: `id` adalah primary key; `user_id` adalah foreign key ke `users.id` dengan cascade saat user dihapus; `category` memiliki index non-unique; `price` menggunakan `DECIMAL(10,2)`.
+- Data checkout/order dan custom order belum memiliki tabel khusus. Riwayat checkout saat ini disimpan dalam session, sedangkan custom order hanya menghasilkan pesan konfirmasi.
+- Kolom database `products.image_path` masih nullable untuk kompatibilitas data; endpoint publikasi produk mewajibkan upload foto melalui validasi aplikasi.
+
+## Struktur Proyek
+
+```text
+app/
+├── Http/
+│   ├── Controllers/   # Auth, cart, custom order, produk, dan halaman
+│   └── Requests/      # Validasi form
+├── Models/            # User dan Product
+└── Providers/
+database/
+├── factories/
+├── migrations/
+└── seeders/
+resources/
+├── css/app.css
+├── js/app.js
+└── views/
+    ├── components/
+    └── pages/         # Beranda, katalog, detail, cart, checkout, history, dan lainnya
+routes/
+└── web.php
+tests/
+└── Feature/
+```
+
+## Menjalankan Test
+
+```bash
+php artisan test --compact
+```
+
+Suite test menggunakan SQLite in-memory; pastikan ekstensi PHP `pdo_sqlite` aktif.
+
+## Kontribusi
+
+Kontribusi untuk perbaikan bug dan pengembangan fitur dipersilakan. Buat branch terpisah, gunakan commit message yang jelas, dan ajukan Pull Request untuk direview.
+
+## Lisensi
+
+Metadata proyek mendeklarasikan lisensi MIT di `composer.json`.
+
+## Anggota Kelompok
+
+1. Marvin Alfredo
+2. Michael Leonardo
+3. Venan Sebastian Budianto

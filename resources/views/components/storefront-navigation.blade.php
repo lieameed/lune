@@ -18,11 +18,6 @@
                 <span class="ml-1 rounded-full bg-[#E8DCC4] px-2 py-0.5 text-xs font-semibold text-[#171412]" aria-label="{{ $cartCount }} items">{{ $cartCount }}</span>
             @endif
         </a>
-        @auth
-            @if (auth()->user()->isAdmin())
-                <a href="{{ route('pages.add') }}" @class(['text-[#F3EFEA]' => request()->routeIs('pages.add'), 'hover:text-white'])>Add menu item</a>
-            @endif
-        @endauth
     </div>
 
     <div class="flex items-center gap-3">

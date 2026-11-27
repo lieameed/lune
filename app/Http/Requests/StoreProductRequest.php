@@ -27,7 +27,7 @@ class StoreProductRequest extends FormRequest
             'category' => ['required', 'string', 'max:80'],
             'description' => ['required', 'string', 'max:2000'],
             'price' => ['required', 'numeric', 'min:0', 'max:99999999.99', 'decimal:0,2'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'is_new' => ['sometimes', 'boolean'],
         ];
     }

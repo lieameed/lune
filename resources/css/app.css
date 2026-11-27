@@ -4,6 +4,10 @@
 @source '../../storage/framework/views/*.php';
 @source '../views/**/*.blade.php';
 
+html {
+    scrollbar-gutter: stable;
+}
+
 body.lune-page {
     color-scheme: dark;
     background-color: #171412;
@@ -43,6 +47,7 @@ body.lune-page {
     animation-delay: 0.55s;
 }
 
+
 .lune-page > .absolute {
     display: none;
 }
@@ -50,6 +55,40 @@ body.lune-page {
 .lune-page .shadow-xl,
 .lune-page .shadow-2xl {
     box-shadow: none;
+}
+
+.checkout-page label:has(input[type="radio"]:checked) {
+    border-color: #A8907D;
+    background-color: #211B17;
+}
+
+@media (max-width: 767px) {
+    .lune-page .lune-nav {
+        justify-content: space-between;
+    }
+
+    .lune-page .lune-nav > div:nth-child(2) {
+        display: none;
+    }
+}
+
+@media (max-width: 399px) {
+    .checkout-page .checkout-shipping > div {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .checkout-page .checkout-shipping > div > div:last-child {
+        grid-column: auto;
+    }
+
+    .checkout-page .checkout-payment > div {
+        gap: 6px;
+    }
+
+    .checkout-page .lune-nav > div:nth-child(2) {
+        gap: 8px;
+    }
 }
 
 @theme {

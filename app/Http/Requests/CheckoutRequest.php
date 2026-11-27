@@ -24,9 +24,21 @@ class CheckoutRequest extends FormRequest
     {
         return [
             'full_name' => ['required', 'string', 'max:120'],
-            'phone' => ['required', 'string', 'max:30'],
+            'phone' => ['required', 'string', 'max:30', 'regex:/^\+62 8\d{2}(?: \d{4} \d{4}|-\d{4}-\d{4})$/'],
             'address' => ['required', 'string', 'max:1000'],
             'payment_method' => ['required', 'in:qris,bank_transfer,card'],
+        ];
+    }
+
+    /**
+     * Get custom messages for validator errors.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'phone.regex' => 'The phone number must follow the format +62 812 3456 7890.',
         ];
     }
 }

@@ -3,7 +3,9 @@
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 uses(LazilyRefreshDatabase::class);
 
@@ -32,6 +34,7 @@ test('only an admin can access the add menu page', function () {
 
 test('an admin can publish a product to the catalogue', function () {
     $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+    Storage::fake('public');
 
     $this->actingAs($admin)
         ->post(route('pages.products.store'), [
@@ -39,6 +42,7 @@ test('an admin can publish a product to the catalogue', function () {
             'category' => 'Croissants',
             'description' => 'Buttery pastry with toasted almonds.',
             'price' => '45000',
+            'image' => UploadedFile::fake()->image('almond-croissant.jpg'),
             'is_new' => '1',
         ])
         ->assertRedirect(route('pages.catalogue'))
@@ -48,6 +52,7 @@ test('an admin can publish a product to the catalogue', function () {
 
     expect($product->user_id)->toBe($admin->id)
         ->and($product->is_new)->toBeTrue();
+    Storage::disk('public')->assertExists($product->image_path);
 
     $this->get(route('pages.catalogue'))
         ->assertSuccessful()
@@ -61,6 +66,24 @@ test('an admin can publish a product to the catalogue', function () {
         ->assertSee('Almond croissant')
         ->assertSee('Buttery pastry with toasted almonds.')
         ->assertSee('Rp 45.000');
+});
+
+test('an admin cannot publish a product without an image', function () {
+    $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+
+    $this->actingAs($admin)
+        ->from(route('pages.add'))
+        ->followingRedirects()
+        ->post(route('pages.products.store'), [
+            'name' => 'Almond croissant',
+            'category' => 'Croissants',
+            'description' => 'Buttery pastry with toasted almonds.',
+            'price' => '45000',
+        ])
+        ->assertSuccessful()
+        ->assertSee('The image field is required.');
+
+    expect(Product::query()->count())->toBe(0);
 });
 
 test('customers cannot publish products', function () {

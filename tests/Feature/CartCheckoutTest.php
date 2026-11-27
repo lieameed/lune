@@ -83,7 +83,8 @@ test('a cart checkout confirms an order and clears the purchased items', functio
     ])
         ->assertRedirect(route('pages.checkout'))
         ->assertSessionMissing('cart')
-        ->assertSessionHas('order_confirmation');
+        ->assertSessionHas('order_confirmation')
+        ->assertSessionHas('order_history');
 
     $this->get(route('pages.checkout'))
         ->assertSuccessful()
@@ -91,6 +92,12 @@ test('a cart checkout confirms an order and clears the purchased items', functio
         ->assertSee('Alya Pastry')
         ->assertSee('no payment was made.')
         ->assertSee('Rp 90.000');
+
+    $this->get(route('pages.history'))
+        ->assertSuccessful()
+        ->assertSee('Almond croissant')
+        ->assertSee('Rp 90.000')
+        ->assertSee('Qris');
 });
 
 test('buying directly from a product detail page does not change the cart', function () {
@@ -149,4 +156,33 @@ test('checkout rejects unsupported payment methods and keeps the cart intact', f
         ->assertRedirect(route('pages.checkout'))
         ->assertSessionHasErrors('payment_method')
         ->assertSessionHas('cart', [$product->id => 1]);
+});
+
+test('checkout rejects phone numbers outside the expected format', function () {
+    $product = User::factory()->create()->products()->create([
+        'name' => 'Almond croissant',
+        'category' => 'Croissants',
+        'description' => 'Buttery pastry with toasted almonds.',
+        'price' => '45000',
+    ]);
+
+    $this->withSession([
+        'checkout' => [
+            'source' => 'direct',
+            'items' => [$product->id => 1],
+        ],
+    ])
+        ->from(route('pages.checkout'))
+        ->post(route('pages.checkout.pay'), [
+            'full_name' => 'Alya Pastry',
+            'phone' => '081234567890',
+            'address' => '1 Bakery Lane, Jakarta',
+            'payment_method' => 'qris',
+        ])
+        ->assertRedirect(route('pages.checkout'))
+        ->assertSessionHasErrors('phone');
+
+    $this->get(route('pages.checkout'))
+        ->assertSuccessful()
+        ->assertSee('The phone number must follow the format +62 812 3456 7890.');
 });

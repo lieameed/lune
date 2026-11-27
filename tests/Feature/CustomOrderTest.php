@@ -42,3 +42,21 @@ test('custom order submission validates its email and required lead time', funct
         ->assertSee('The target date field must be a date after or equal to')
         ->assertDontSee('Please correct the highlighted fields and submit again.');
 });
+
+test('custom orders require a correctly formatted phone number and a numeric portion count', function () {
+    $this->from(route('pages.reserve'))
+        ->followingRedirects()
+        ->post(route('pages.reserve.submit'), [
+            'full_name' => 'Charlotte Windsor',
+            'email' => 'charlotte@example.com',
+            'phone' => '+62 812-3456 7890',
+            'event_type' => 'birthday',
+            'target_date' => today()->addDays(4)->toDateString(),
+            'flavor' => 'vanilla',
+            'portions' => 'many servings',
+            'description' => 'A vanilla cake with fresh flowers.',
+        ])
+        ->assertSuccessful()
+        ->assertSee('The phone number must follow the format +62 812 3456 7890.')
+        ->assertSee('Estimated portions or size must include a positive number.');
+});
