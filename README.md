@@ -48,28 +48,19 @@ php artisan key:generate
 
 ### Konfigurasi Database
 
-Buat database MySQL, misalnya `toko_kue`:
+`.env.example` sudah menggunakan MySQL dengan nama database `toko_kue`. Pastikan `.env` memakai kredensial MySQL lokal yang benar. Database `toko_kue` harus sudah ada sebelum migrasi dijalankan; jika belum ada, buat satu kali melalui phpMyAdmin atau MySQL.
 
-```sql
-CREATE DATABASE toko_kue CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
-
-Atur koneksi database di `.env`:
-
-```env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=toko_kue
-DB_USERNAME=root
-DB_PASSWORD=
-```
-
-Jalankan migrasi dan data demo, lalu siapkan penyimpanan foto:
+Jika database sudah tersedia, jalankan migrasi. Tambahkan `--seed` untuk membuat akun admin demo juga, lalu siapkan penyimpanan foto:
 
 ```bash
 php artisan migrate --seed
 php artisan storage:link
+```
+
+`php artisan migrate` saja sudah cukup untuk membuat tabel, tetapi tidak membuat akun admin demo. Opsi `--seed` menjalankan `DatabaseSeeder` setelah migrasi. Untuk menjalankan seeder saja tanpa migrasi:
+
+```bash
+php artisan db:seed --class=DatabaseSeeder
 ```
 
 Seeder membuat akun admin demo berikut dengan password awal `password`. Gunakan hanya untuk pengembangan lokal; jangan jalankan seeder ini di production.
@@ -82,19 +73,13 @@ Seeder membuat akun admin demo berikut dengan password awal `password`. Gunakan 
 
 ### Menjalankan Aplikasi
 
-Buka dua terminal dari direktori proyek. Jalankan server Laravel di terminal pertama:
+Jalankan server Laravel, queue listener, dan Vite secara bersamaan:
 
 ```bash
-php artisan serve
+composer run dev
 ```
 
-Jalankan Vite di terminal kedua:
-
-```bash
-npm run dev
-```
-
-Buka URL yang ditampilkan oleh `php artisan serve` di browser.
+Buka URL yang ditampilkan oleh Laravel di browser. Hentikan proses dengan `Ctrl+C`.
 
 Untuk membuat aset produksi:
 
