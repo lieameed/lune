@@ -42,7 +42,7 @@
                 <p class="text-sm text-[#A89F95] font-light">Daftar untuk mulai memesan pastry favorit Anda.</p>
             </header>
 
-            <form method="POST" action="{{ route('register.store') }}" class="space-y-5 animate-fade-in-smooth delay-2">
+            <form method="POST" action="{{ route('register.store') }}" class="space-y-5 animate-fade-in-smooth delay-2" novalidate>
                 @csrf
 
                 <div>

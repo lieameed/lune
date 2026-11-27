@@ -97,6 +97,34 @@ test('the catalogue filters products by category', function () {
         ->assertDontSee('Almond croissant');
 });
 
+test('the product detail page shows other products in the same category', function () {
+    $owner = User::factory()->create(['role' => User::ROLE_ADMIN]);
+    $product = $owner->products()->create([
+        'name' => 'Almond croissant',
+        'category' => 'Croissants',
+        'description' => 'A flaky pastry.',
+        'price' => '45000',
+    ]);
+    $relatedProduct = $owner->products()->create([
+        'name' => 'Butter croissant',
+        'category' => 'Croissants',
+        'description' => 'A classic pastry.',
+        'price' => '40000',
+    ]);
+    $unrelatedProduct = $owner->products()->create([
+        'name' => 'Lemon tart',
+        'category' => 'Tarts',
+        'description' => 'A bright citrus tart.',
+        'price' => '52000',
+    ]);
+
+    $this->get(route('pages.detail', $product))
+        ->assertSuccessful()
+        ->assertSee('More like this')
+        ->assertSee(route('pages.detail', $relatedProduct), false)
+        ->assertDontSee(route('pages.detail', $unrelatedProduct), false);
+});
+
 test('the database seeder creates the three admin accounts with the default password', function () {
     $this->seed();
 

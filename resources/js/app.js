@@ -53,3 +53,9 @@ document.querySelectorAll('img[data-product-image]').forEach((image) => {
         image.addEventListener('load', fitProductImage, { once: true });
     }
 });
+
+document.querySelectorAll('dialog[data-order-confirmation]').forEach((dialog) => {
+    if (dialog instanceof HTMLDialogElement) {
+        dialog.showModal();
+    }
+});

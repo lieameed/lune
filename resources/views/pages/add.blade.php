@@ -17,7 +17,7 @@
         </header>
 
         <main class="mb-12 rounded-2xl border border-[#3A302B] bg-[#201B18] p-5 md:p-8">
-            <form action="{{ route('pages.products.store') }}" method="POST" enctype="multipart/form-data" class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <form action="{{ route('pages.products.store') }}" method="POST" enctype="multipart/form-data" class="grid grid-cols-1 gap-6 md:grid-cols-2" novalidate>
                 @csrf
 
                 <div>

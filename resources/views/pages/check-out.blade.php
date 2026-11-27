@@ -5,113 +5,114 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LUNE - Checkout</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <style>
-        @keyframes fadeInSlideSlow {
-            0% { opacity: 0; transform: translateY(15px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in-smooth {
-            animation: fadeInSlideSlow 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            opacity: 0;
-        }
-        .delay-1 { animation-delay: 0.1s; }
-        .delay-2 { animation-delay: 0.2s; }
-    </style>
 </head>
-<body class="lune-page bg-[#171412] text-[#E8DCC4] font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-[#4E382A] selection:text-white relative overflow-x-hidden">
-
-    <div class="lune-shell max-w-5xl mx-auto px-6 pt-5 pb-8 w-full flex flex-col justify-between flex-grow relative z-10">
-        
+<body class="lune-page min-h-screen bg-[#171412] text-[#F3EFEA] antialiased">
+    <div class="lune-shell mx-auto w-full max-w-5xl px-5 py-5 md:px-8">
         @include('components.storefront-navigation')
 
-        <header class="mb-8 animate-fade-in-smooth delay-1">
-            <h1 class="lune-title text-2xl md:text-3xl font-light tracking-wide text-[#E8DCC4] mb-1 font-serif">
-                Complete Your Order
-            </h1>
+        <header class="mb-8">
+            <h1 class="lune-title font-serif text-3xl font-medium md:text-4xl">Complete your order</h1>
+            <p class="mt-3 max-w-2xl text-sm leading-6 text-[#A89F95]">This checkout is a simulation only. It does not process a real payment or charge you.</p>
         </header>
 
-        <main class="space-y-6 mb-8 animate-fade-in-smooth delay-2">
+        @if ($checkoutItems !== [])
+            <main class="mb-12 grid gap-8 lg:grid-cols-3">
+                <form method="POST" action="{{ route('pages.checkout.pay') }}" class="space-y-6 lg:col-span-2" novalidate>
+                    @csrf
+                    <section class="rounded-2xl border border-[#3A302B] bg-[#201B18] p-5 md:p-7">
+                        <h2 class="mb-6 font-serif text-2xl">Contact and delivery</h2>
+                        <div class="grid gap-5 sm:grid-cols-2">
+                            <div>
+                                <label for="full_name" class="mb-2 block text-sm text-[#D4C5B9]">Full name</label>
+                                <input id="full_name" name="full_name" type="text" value="{{ old('full_name') }}" maxlength="120" required autocomplete="name"
+                                    class="w-full rounded-lg border border-[#493C35] bg-[#171412] px-4 py-3 text-sm text-[#F3EFEA] placeholder-[#81766F] focus:border-[#A8907D] focus:outline-none">
+                                @error('full_name') <p class="mt-2 text-sm text-red-300">{{ $message }}</p> @enderror
+                            </div>
+                            <div>
+                                <label for="phone" class="mb-2 block text-sm text-[#D4C5B9]">Phone number</label>
+                                <input id="phone" name="phone" type="tel" value="{{ old('phone') }}" maxlength="30" required autocomplete="tel"
+                                    class="w-full rounded-lg border border-[#493C35] bg-[#171412] px-4 py-3 text-sm text-[#F3EFEA] placeholder-[#81766F] focus:border-[#A8907D] focus:outline-none">
+                                @error('phone') <p class="mt-2 text-sm text-red-300">{{ $message }}</p> @enderror
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label for="address" class="mb-2 block text-sm text-[#D4C5B9]">Delivery address</label>
+                                <textarea id="address" name="address" rows="3" maxlength="1000" required autocomplete="street-address"
+                                    class="w-full rounded-lg border border-[#493C35] bg-[#171412] px-4 py-3 text-sm text-[#F3EFEA] placeholder-[#81766F] focus:border-[#A8907D] focus:outline-none">{{ old('address') }}</textarea>
+                                @error('address') <p class="mt-2 text-sm text-red-300">{{ $message }}</p> @enderror
+                            </div>
+                        </div>
+                    </section>
 
-            <div class="bg-[#201B18] border border-[#352C27] rounded-3xl p-6 md:p-8 shadow-md">
-                <h2 class="text-sm font-medium tracking-wide text-[#E8DCC4] mb-6">Shipping Information</h2>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                        <label class="block text-xs text-[#A89F95] mb-2">Full Name</label>
-                        <input type="text" placeholder="e.g Eleanor Vance" class="w-full bg-[#171412] border border-[#352C27] rounded-xl px-4 py-3 text-xs text-[#E8DCC4] placeholder-[#5C524A] focus:outline-none focus:border-[#634832] transition">
-                    </div>
-                    <div>
-                        <label class="block text-xs text-[#A89F95] mb-2">Phone Number</label>
-                        <input type="text" placeholder="e.g +62 812-3456-7890" class="w-full bg-[#171412] border border-[#352C27] rounded-xl px-4 py-3 text-xs text-[#E8DCC4] placeholder-[#5C524A] focus:outline-none focus:border-[#634832] transition">
-                    </div>
-                    <div class="md:col-span-2">
-                        <label class="block text-xs text-[#A89F95] mb-2">Delivery Address</label>
-                        <textarea rows="2" placeholder="Nama Jalan, nomor Rumah, patokan, kecamatan" class="w-full bg-[#171412] border border-[#352C27] rounded-xl px-4 py-3 text-xs text-[#E8DCC4] placeholder-[#5C524A] focus:outline-none focus:border-[#634832] transition resize-none"></textarea>
-                    </div>
-                </div>
-            </div>
+                    <fieldset class="rounded-2xl border border-[#3A302B] bg-[#201B18] p-5 md:p-7">
+                        <legend class="px-2 font-serif text-2xl">Payment method</legend>
+                        <p class="mb-5 text-sm text-[#A89F95]">Choose a display option. No payment details are requested or processed.</p>
+                        <div class="grid gap-3 sm:grid-cols-3">
+                            @foreach ([
+                                'qris' => 'QRIS / E-wallet',
+                                'bank_transfer' => 'Bank transfer',
+                                'card' => 'Credit card',
+                            ] as $value => $label)
+                                <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-[#493C35] bg-[#171412] p-4 text-sm text-[#D4C5B9] transition hover:border-[#A8907D]">
+                                    <input type="radio" name="payment_method" value="{{ $value }}" @checked(old('payment_method', 'qris') === $value) required class="mt-0.5 accent-[#E8DCC4]">
+                                    <span>{{ $label }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+                        @error('payment_method') <p class="mt-3 text-sm text-red-300">{{ $message }}</p> @enderror
+                    </fieldset>
 
-            <div class="bg-[#201B18] border border-[#352C27] rounded-3xl p-6 md:p-8 shadow-md">
-                <h2 class="text-sm font-medium tracking-wide text-[#E8DCC4] mb-6">Payment Methods</h2>
-                
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="bg-[#171412] border border-[#352C27] rounded-2xl p-4 text-center cursor-pointer hover:border-[#634832] transition">
-                        <p class="text-xs font-medium text-[#E8DCC4] mb-1">QRIS / E-Wallet</p>
-                        <p class="text-[10px] text-[#A89F95]">Instant Verification</p>
-                    </div>
-                    <div class="bg-[#171412] border border-[#352C27] rounded-2xl p-4 text-center cursor-pointer hover:border-[#634832] transition">
-                        <p class="text-xs font-medium text-[#E8DCC4] mb-1">Bank Transfer</p>
-                        <p class="text-[10px] text-[#A89F95]">BCA / Mandiri</p>
-                    </div>
-                    <div class="bg-[#171412] border border-[#352C27] rounded-2xl p-4 text-center cursor-pointer hover:border-[#634832] transition">
-                        <p class="text-xs font-medium text-[#E8DCC4] mb-1">Credit Card</p>
-                        <p class="text-[10px] text-[#A89F95]">Visa / Mastercard</p>
-                    </div>
-                </div>
-            </div>
+                    <button type="submit" class="w-full rounded-xl bg-[#E8DCC4] px-5 py-4 text-sm font-bold text-[#171412] transition hover:bg-white">Place order</button>
+                </form>
 
-            <div class="bg-[#201B18] border border-[#352C27] rounded-3xl p-6 md:p-8 shadow-md">
-                <h2 class="text-sm font-medium tracking-wide text-[#E8DCC4] mb-6">Order Summary</h2>
-
-                <div class="space-y-3 mb-6 pb-6 border-b border-dashed border-[#352C27] text-xs">
-                    <div class="flex justify-between text-[#E8DCC4]">
-                        <span>Classic Butter Croissant (x2)</span>
-                        <span>$9.00</span>
+                <aside class="h-fit rounded-2xl border border-[#3A302B] bg-[#201B18] p-6 lg:sticky lg:top-8">
+                    <h2 class="font-serif text-2xl">Order summary</h2>
+                    <div class="mt-6 space-y-4 border-b border-dashed border-[#5C504A] pb-6 text-sm">
+                        @foreach ($checkoutItems as $item)
+                            <div class="flex justify-between gap-4">
+                                <div>
+                                    <p class="text-[#F3EFEA]">{{ $item['product']->name }}</p>
+                                    <p class="mt-1 text-xs text-[#A89F95]">Quantity: {{ $item['quantity'] }}</p>
+                                </div>
+                                <span class="shrink-0 text-[#D4C5B9]">Rp {{ number_format($item['lineTotal'], 0, ',', '.') }}</span>
+                            </div>
+                        @endforeach
                     </div>
-                    <div class="flex justify-between text-[#E8DCC4]">
-                        <span>Valrhona Chocolate Slice (x1)</span>
-                        <span>$7.50</span>
+                    <div class="mt-6 flex justify-between gap-4 text-lg font-semibold">
+                        <span>Total</span>
+                        <span>Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
                     </div>
-                </div>
-
-                <div class="space-y-2 mb-6 pb-6 border-b border-dashed border-[#352C27] text-xs text-[#A89F95]">
-                    <div class="flex justify-between">
-                        <span>Subtotal</span>
-                        <span>$16.50</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span>Instant Courier (Same-Day)</span>
-                        <span>$3.50</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span>Tax (10%)</span>
-                        <span>$1.65</span>
-                    </div>
-                </div>
-
-                <div class="flex justify-between items-center mb-6">
-                    <span class="text-sm font-medium text-[#E8DCC4]">Total Amount</span>
-                    <span class="text-lg font-light text-[#E8DCC4]">$21.65</span>
-                </div>
-
-                <button class="w-full py-3.5 bg-[#4B382B] hover:bg-[#5D4536] text-[#E8DCC4] text-xs font-medium tracking-wider rounded-xl transition shadow-md">
-                    Pay Now!
-                </button>
-            </div>
-
-        </main>
-
+                    <p class="mt-3 text-xs leading-5 text-[#A89F95]">The total is a project preview. No tax, delivery fee, or real transaction is applied.</p>
+                </aside>
+            </main>
+        @else
+            <main class="mb-12 rounded-2xl border border-[#3A302B] bg-[#201B18] px-6 py-12 text-center">
+                <h2 class="font-serif text-2xl">Your order is complete</h2>
+                <p class="mt-3 text-sm text-[#A89F95]">No payment was charged. You can continue browsing the menu.</p>
+                <a href="{{ route('pages.catalogue') }}" class="mt-6 inline-flex rounded-lg bg-[#E8DCC4] px-5 py-3 text-sm font-semibold text-[#171412] transition hover:bg-white">Continue shopping</a>
+            </main>
+        @endif
     </div>
 
+    @if (is_array($orderConfirmation))
+        <dialog data-order-confirmation aria-labelledby="order-confirmation-title" class="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-[#5C4335] bg-[#201B18] p-0 text-[#F3EFEA] shadow-2xl backdrop:bg-black/75">
+            <div class="space-y-5 p-6 md:p-8">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <p class="text-xs font-medium uppercase tracking-[0.2em] text-[#A89F95]">Order confirmed</p>
+                        <h2 id="order-confirmation-title" class="mt-2 font-serif text-2xl">Thank you, {{ $orderConfirmation['full_name'] }}!</h2>
+                    </div>
+                    <form method="dialog">
+                        <button type="submit" aria-label="Close confirmation" class="rounded-lg border border-[#493C35] px-3 py-2 text-sm text-[#D4C5B9] transition hover:bg-[#2A211C]">Close</button>
+                    </form>
+                </div>
+                <p class="text-sm leading-6 text-[#D4C5B9]">Your order <span class="font-semibold text-[#E8DCC4]">{{ $orderConfirmation['number'] }}</span> is confirmed. No payment was made.</p>
+                <div class="flex justify-between border-t border-[#3A302B] pt-4 text-sm">
+                    <span class="text-[#A89F95]">Order total</span>
+                    <span class="font-semibold">Rp {{ number_format($orderConfirmation['total'], 0, ',', '.') }}</span>
+                </div>
+                <a href="{{ route('pages.catalogue') }}" class="block rounded-lg bg-[#E8DCC4] px-5 py-3 text-center text-sm font-semibold text-[#171412] transition hover:bg-white">Continue shopping</a>
+            </div>
+        </dialog>
+    @endif
 </body>
 </html>

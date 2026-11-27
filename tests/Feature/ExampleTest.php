@@ -18,7 +18,6 @@ test('storefront pages use the local shared styles', function () {
         'pages.index',
         'pages.about-us',
         'pages.cart',
-        'pages.checkout',
         'pages.history',
         'pages.login',
         'pages.reserve',
@@ -29,4 +28,25 @@ test('storefront pages use the local shared styles', function () {
             ->assertSee('lune-page')
             ->assertDontSee('cdn.tailwindcss.com');
     }
+});
+
+test('checkout requires items to be selected first', function () {
+    $this->get(route('pages.checkout'))
+        ->assertRedirect(route('pages.cart'));
+});
+
+test('checkout displays an order confirmation without charging a payment', function () {
+    $this->withSession([
+        'order_confirmation' => [
+            'number' => 'LUNE-ABC12345',
+            'full_name' => 'Alya Pastry',
+            'payment_method' => 'qris',
+            'total' => 45000,
+        ],
+    ])
+        ->get(route('pages.checkout'))
+        ->assertSuccessful()
+        ->assertSee('dialog')
+        ->assertSee('LUNE-ABC12345')
+        ->assertSee('No payment was made');
 });

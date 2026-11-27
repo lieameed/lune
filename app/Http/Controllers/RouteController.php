@@ -38,14 +38,17 @@ class RouteController extends Controller
 
     public function detail(Product $product): View
     {
+        $relatedProducts = Product::query()
+            ->where('category', $product->category)
+            ->where('id', '!=', $product->id)
+            ->latest()
+            ->limit(3)
+            ->get();
+
         return view('pages.detail', [
             'product' => $product,
+            'relatedProducts' => $relatedProducts,
         ]);
-    }
-
-    public function checkout(): View
-    {
-        return view('pages.check-out');
     }
 
     public function reserve(): View
@@ -71,10 +74,5 @@ class RouteController extends Controller
     public function signUp(): View
     {
         return view('pages.sign-up');
-    }
-
-    public function cart(): View
-    {
-        return view('pages.cart');
     }
 }

@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\CustomOrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RouteController;
 use Illuminate\Support\Facades\Route;
@@ -21,7 +23,9 @@ Route::name('pages.')->prefix('pages')->group(function () {
 
     Route::get('/catalogue', [RouteController::class, 'catalogue'])->name('catalogue');
 
-    Route::get('/checkout', [RouteController::class, 'checkout'])->name('checkout');
+    Route::get('/checkout', [CartController::class, 'checkout'])->name('checkout');
+    Route::post('/checkout', [CartController::class, 'pay'])->name('checkout.pay');
+    Route::post('/checkout/direct/{product}', [CartController::class, 'beginDirectCheckout'])->name('checkout.direct');
 
     Route::get('/detail/{product}', [RouteController::class, 'detail'])->name('detail');
 
@@ -30,10 +34,15 @@ Route::name('pages.')->prefix('pages')->group(function () {
     Route::get('/login', [RouteController::class, 'login'])->middleware('guest')->name('login');
 
     Route::get('/reserve', [RouteController::class, 'reserve'])->name('reserve');
+    Route::post('/reserve', [CustomOrderController::class, 'store'])->name('reserve.submit');
 
     Route::get('/signup', [RouteController::class, 'signUp'])->middleware('guest')->name('signup');
 
-    Route::get('/cart', [RouteController::class, 'cart'])->name('cart');
+    Route::get('/cart', [CartController::class, 'index'])->name('cart');
+    Route::post('/cart/items/{product}', [CartController::class, 'add'])->name('cart.items.store');
+    Route::patch('/cart/items/{product}', [CartController::class, 'update'])->name('cart.items.update');
+    Route::delete('/cart/items/{product}', [CartController::class, 'remove'])->name('cart.items.destroy');
+    Route::post('/cart/checkout', [CartController::class, 'beginCheckout'])->name('cart.checkout');
 });
 
 Route::middleware('guest')->group(function () {

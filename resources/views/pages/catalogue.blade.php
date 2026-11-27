@@ -10,7 +10,7 @@
     <div class="lune-shell mx-auto w-full max-w-6xl px-5 py-5 md:px-8">
         @include('components.storefront-navigation')
 
-        <header class="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <header class="mb-8 flex flex-col justify-between gap-5 animate-fade-in-smooth delay-1 sm:flex-row sm:items-end">
             <div>
                 <p class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-[#A89F95]">Made fresh in our bakery</p>
                 <h1 class="lune-title font-serif text-3xl font-medium md:text-4xl">The menu</h1>
@@ -22,7 +22,7 @@
             <p role="status" class="mb-6 rounded-lg border border-[#5C4335] bg-[#201B18] px-4 py-3 text-sm text-[#E8DCC4]">{{ session('status') }}</p>
         @endif
 
-        <section aria-label="Menu categories" class="mb-8 flex flex-wrap gap-2">
+        <section aria-label="Menu categories" class="mb-8 flex flex-wrap gap-2 animate-fade-in-smooth delay-2">
             <a href="{{ route('pages.catalogue') }}"
                 @class([
                     'rounded-full border px-4 py-2 text-sm transition',
@@ -39,7 +39,7 @@
             @endforeach
         </section>
 
-        <main class="mb-12">
+        <main class="mb-12 animate-fade-in-smooth delay-3">
             @if ($products->isEmpty())
                 <div class="rounded-2xl border border-[#3A302B] bg-[#201B18] px-6 py-16 text-center">
                     <h2 class="font-serif text-2xl text-[#F3EFEA]">Nothing on the menu just yet</h2>
