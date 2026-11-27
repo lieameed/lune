@@ -22,17 +22,40 @@
             <p role="status" class="mb-6 rounded-lg border border-[#5C4335] bg-[#201B18] px-4 py-3 text-sm text-[#E8DCC4]">{{ session('status') }}</p>
         @endif
 
-        <section aria-label="Menu categories" class="mb-8 flex flex-wrap gap-2 animate-fade-in-smooth delay-2">
-            <a href="{{ route('pages.catalogue') }}"
+        <form role="search" method="GET" action="{{ route('pages.catalogue') }}" class="mb-6 flex flex-col gap-3 animate-fade-in-smooth delay-2 sm:max-w-2xl sm:flex-row sm:items-end">
+            <div class="min-w-0 flex-1">
+                <label for="menu-search" class="mb-2 block text-sm font-medium text-[#D4C5B9]">Search the menu</label>
+                <div class="relative">
+                    <input id="menu-search" name="search" type="search" value="{{ $searchTerm }}" maxlength="100" placeholder="Search pastries, categories, or ingredients"
+                        class="h-11 w-full rounded-lg border border-[#493C35] bg-[#171412] px-4 pr-11 text-sm text-[#F3EFEA] placeholder-[#81766F] focus:border-[#A8907D] focus:outline-none">
+                    @if ($searchTerm !== '')
+                        <a href="{{ route('pages.catalogue', ['category' => $selectedCategory]) }}" aria-label="Clear search and show all items" title="Clear search"
+                            class="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-lg text-[#A89F95] transition hover:text-[#F3EFEA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8DCC4]">
+                            <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="size-4">
+                                <path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" />
+                            </svg>
+                        </a>
+                    @endif
+                </div>
+            </div>
+            @if ($selectedCategory)
+                <input type="hidden" name="category" value="{{ $selectedCategory }}">
+            @endif
+            <button type="submit" class="h-11 shrink-0 rounded-lg bg-[#E8DCC4] px-5 text-sm font-semibold text-[#171412] transition hover:bg-[#F3EFEA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8DCC4]">Search</button>
+        </form>
+
+        <section role="region" aria-label="Menu categories; scroll horizontally to see more" tabindex="0"
+            class="catalogue-category-scroll mb-8 flex flex-nowrap gap-2 overflow-x-auto overscroll-x-contain pb-2 scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8DCC4] animate-fade-in-smooth delay-2">
+            <a href="{{ route('pages.catalogue', ['search' => $searchTerm !== '' ? $searchTerm : null]) }}"
                 @class([
-                    'rounded-full border px-4 py-2 text-sm transition',
+                    'shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm transition',
                     'border-[#E8DCC4] bg-[#E8DCC4] text-[#171412]' => ! $selectedCategory,
                     'border-[#493C35] text-[#D4C5B9] hover:border-[#A8907D]' => $selectedCategory,
                 ])>All items</a>
             @foreach ($categories as $category)
-                <a href="{{ route('pages.catalogue', ['category' => $category]) }}"
+                <a href="{{ route('pages.catalogue', ['category' => $category, 'search' => $searchTerm !== '' ? $searchTerm : null]) }}"
                     @class([
-                        'rounded-full border px-4 py-2 text-sm transition',
+                        'shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm transition',
                         'border-[#E8DCC4] bg-[#E8DCC4] text-[#171412]' => $selectedCategory === $category,
                         'border-[#493C35] text-[#D4C5B9] hover:border-[#A8907D]' => $selectedCategory !== $category,
                     ])>{{ $category }}</a>
@@ -44,7 +67,13 @@
                 <div class="rounded-2xl border border-[#3A302B] bg-[#201B18] px-6 py-16 text-center">
                     <h2 class="font-serif text-2xl text-[#F3EFEA]">Nothing on the menu just yet</h2>
                     <p class="mt-3 text-sm text-[#A89F95]">
-                        {{ $selectedCategory ? 'There are no items in this category.' : 'Our team will add the latest bakes here soon.' }}
+                        @if ($searchTerm !== '')
+                            No menu items matched "{{ $searchTerm }}". Try a different search.
+                        @elseif ($selectedCategory)
+                            There are no items in this category.
+                        @else
+                            Our team will add the latest bakes here soon.
+                        @endif
                     </p>
                 </div>
             @else
@@ -53,7 +82,7 @@
                         <a href="{{ route('pages.detail', $product) }}" aria-label="View {{ $product->name }} details"
                             class="group block overflow-hidden rounded-2xl border border-[#3A302B] bg-[#201B18] transition-colors hover:border-[#A8907D] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8DCC4]">
                             @if ($product->image_path)
-                                <img src="{{ asset('storage/'.$product->image_path) }}" alt="{{ $product->name }}" data-product-image class="h-56 w-full bg-[#171412] object-contain">
+                                <img src="{{ asset('storage/'.$product->image_path) }}" alt="{{ $product->name }}" data-product-image class="h-56 w-full bg-[#171412] object-cover">
                             @else
                                 <div class="flex h-56 items-center justify-center bg-[#2A211C] text-sm text-[#A89F95]">Fresh from our kitchen</div>
                             @endif

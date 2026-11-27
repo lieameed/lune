@@ -120,6 +120,55 @@ test('the catalogue filters products by category', function () {
         ->assertDontSee('Almond croissant');
 });
 
+test('the catalogue searches product names, categories, and descriptions', function () {
+    $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+    $admin->products()->create([
+        'name' => 'Almond croissant',
+        'category' => 'Croissants',
+        'description' => 'Flaky pastry with citrus zest.',
+        'price' => '45000',
+    ]);
+    $admin->products()->create([
+        'name' => 'Lemon tart',
+        'category' => 'Tarts',
+        'description' => 'Bright lemon filling.',
+        'price' => '52000',
+    ]);
+
+    foreach (['Almond', 'Croissants', 'citrus'] as $searchTerm) {
+        $this->get(route('pages.catalogue', ['search' => $searchTerm]))
+            ->assertSuccessful()
+            ->assertSee('Almond croissant')
+            ->assertDontSee('Lemon tart');
+    }
+});
+
+test('the catalogue combines search with the selected category', function () {
+    $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+    $admin->products()->create([
+        'name' => 'Almond croissant',
+        'category' => 'Croissants',
+        'description' => 'Flaky pastry with citrus zest.',
+        'price' => '45000',
+    ]);
+    $admin->products()->create([
+        'name' => 'Lemon tart',
+        'category' => 'Tarts',
+        'description' => 'Bright lemon filling.',
+        'price' => '52000',
+    ]);
+
+    $this->get(route('pages.catalogue', ['category' => 'Tarts', 'search' => 'lemon']))
+        ->assertSuccessful()
+        ->assertSee('Lemon tart')
+        ->assertDontSee('Almond croissant');
+
+    $this->get(route('pages.catalogue', ['category' => 'Tarts', 'search' => 'almond']))
+        ->assertSuccessful()
+        ->assertSee('No menu items matched "almond".')
+        ->assertDontSee('Almond croissant');
+});
+
 test('the product detail page shows other products in the same category', function () {
     $owner = User::factory()->create(['role' => User::ROLE_ADMIN]);
     $product = $owner->products()->create([

@@ -35,25 +35,6 @@ if (imageInput instanceof HTMLInputElement && imageName instanceof HTMLElement &
     }, { once: true });
 }
 
-document.querySelectorAll('img[data-product-image]').forEach((image) => {
-    const fitProductImage = () => {
-        if (!image.naturalWidth || !image.naturalHeight) {
-            return;
-        }
-
-        const isPortrait = image.naturalHeight > image.naturalWidth;
-
-        image.classList.toggle('object-cover', isPortrait);
-        image.classList.toggle('object-contain', !isPortrait);
-    };
-
-    if (image.complete) {
-        fitProductImage();
-    } else {
-        image.addEventListener('load', fitProductImage, { once: true });
-    }
-});
-
 document.querySelectorAll('dialog[data-order-confirmation]').forEach((dialog) => {
     if (dialog instanceof HTMLDialogElement) {
         dialog.showModal();

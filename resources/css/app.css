@@ -8,6 +8,24 @@ html {
     scrollbar-gutter: stable;
 }
 
+.catalogue-category-scroll {
+    scrollbar-width: none;
+}
+
+.catalogue-category-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+#menu-search::-webkit-search-cancel-button {
+    display: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+#menu-search::-ms-clear {
+    display: none;
+}
+
 body.lune-page {
     color-scheme: dark;
     background-color: #171412;

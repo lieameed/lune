@@ -33,7 +33,7 @@
                             <article class="flex flex-col gap-5 rounded-2xl border border-[#3A302B] bg-[#201B18] p-5 sm:flex-row animate-fade-in-smooth delay-3">
                                 <a href="{{ route('pages.detail', $item['product']) }}" class="block shrink-0 overflow-hidden rounded-xl border border-[#3A302B] bg-[#171412] sm:w-48">
                                     @if ($item['product']->image_path)
-                                        <img src="{{ asset('storage/'.$item['product']->image_path) }}" alt="{{ $item['product']->name }}" data-product-image class="h-48 w-full object-contain sm:h-full">
+                                        <img src="{{ asset('storage/'.$item['product']->image_path) }}" alt="{{ $item['product']->name }}" data-product-image class="h-48 w-full object-cover sm:h-full">
                                     @else
                                         <span class="flex h-48 items-center justify-center px-6 text-center text-sm text-[#A89F95] sm:w-48">Fresh from our kitchen</span>
                                     @endif

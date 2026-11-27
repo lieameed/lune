@@ -16,11 +16,21 @@ class RouteController extends Controller
 
     public function catalogue(Request $request): View
     {
-        $selectedCategory = $request->validate([
+        $filters = $request->validate([
             'category' => ['sometimes', 'string', 'max:80'],
-        ])['category'] ?? '';
+            'search' => ['sometimes', 'string', 'max:100'],
+        ]);
+        $selectedCategory = $filters['category'] ?? '';
+        $searchTerm = trim($filters['search'] ?? '');
         $products = Product::query()
             ->when($selectedCategory !== '', fn (Builder $query): Builder => $query->where('category', $selectedCategory))
+            ->when($searchTerm !== '', function (Builder $query) use ($searchTerm): Builder {
+                return $query->where(function (Builder $query) use ($searchTerm): void {
+                    $query->where('name', 'like', "%{$searchTerm}%")
+                        ->orWhere('category', 'like', "%{$searchTerm}%")
+                        ->orWhere('description', 'like', "%{$searchTerm}%");
+                });
+            })
             ->latest()
             ->get();
 
@@ -28,6 +38,7 @@ class RouteController extends Controller
             'products' => $products,
             'categories' => Product::query()->distinct()->orderBy('category')->pluck('category'),
             'selectedCategory' => $selectedCategory !== '' ? $selectedCategory : null,
+            'searchTerm' => $searchTerm,
         ]);
     }
 
