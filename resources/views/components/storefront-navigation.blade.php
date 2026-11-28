@@ -28,8 +28,8 @@
                 <button type="submit" class="rounded-md border border-[#5C4335] px-4 py-2 text-sm text-[#F3EFEA] transition hover:bg-[#2A211C]">Log out</button>
             </form>
         @else
-            <a href="{{ route('pages.login') }}" class="rounded-md border border-[#5C4335] px-4 py-2 text-sm text-[#F3EFEA] transition hover:bg-[#2A211C]">Log in</a>
-            <a href="{{ route('pages.signup') }}" class="rounded-md bg-[#E8DCC4] px-4 py-2 text-sm font-medium text-[#171412] transition hover:bg-white">Sign up</a>
+            <a href="{{ route('pages.login') }}" class="rounded-md bg-[#E8DCC4] px-4 py-2 text-sm text-[#171412] transition hover:bg-[#F3EFEA]">Log in</a>
+            <a href="{{ route('pages.signup') }}" class="rounded-md bg-[#5C4335] px-4 py-2 text-sm font-medium text-[#E8DCC4] transition hover:bg-[#6A4A3A]">Sign up</a>
         @endauth
     </div>
 </nav>
