@@ -3,193 +3,105 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Cart - Lune Bakery</title>
-
-    <!-- Import Font Montserrat Alternates dari Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Set Font global -->
-    <style>
-        * {
-            font-family: 'Montserrat Alternates', sans-serif !important;
-        }
-        
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #1C1816; }
-        ::-webkit-scrollbar-thumb { background: #3D332D; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #5C504A; }
-    </style>
+    <title>Your Cart - LUNE</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-[#1C1816] text-[#E8D8CE] antialiased">
+<body class="lune-page min-h-screen bg-[#171412] text-[#F3EFEA] antialiased">
+    <div class="lune-shell mx-auto w-full max-w-6xl px-5 py-5 md:px-8">
+        @include('components.storefront-navigation')
 
-    <!-- Container Utama -->
-    <div class="max-w-7xl mx-auto px-6 py-8">
+        <header class="mb-8 border-b border-[#3A302B] pb-5 animate-fade-in-smooth delay-2">
+            <p class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-[#A89F95]">Your selection</p>
+            <h1 class="lune-title font-serif text-3xl font-medium md:text-4xl">Your cart</h1>
+        </header>
 
-        <!-- HEADER / NAVBAR -->
-        <nav class="flex justify-between items-center mb-10 border-b border-[#3A302B] pb-6">
-            <div class="flex items-center gap-2">
-                <div class="w-12 h-12 rounded-full border border-[#D5C5B5] flex items-center justify-center">
-                    <span class="text-xl">🥐</span>
+        @if (session('status'))
+            <p role="status" class="mb-6 rounded-lg border border-[#5C4335] bg-[#201B18] px-4 py-3 text-sm text-[#E8DCC4] animate-fade-in-smooth delay-3">{{ session('status') }}</p>
+        @endif
+
+        <main class="mb-12">
+            @if ($cartItems === [])
+                <section class="rounded-2xl border border-[#3A302B] bg-[#201B18] px-6 py-16 text-center animate-fade-in-smooth delay-3">
+                    <h2 class="font-serif text-2xl text-[#F3EFEA]">Your cart is empty</h2>
+                    <p class="mt-3 text-sm text-[#A89F95]">Find something freshly baked to add to your order.</p>
+                    <a href="{{ route('pages.catalogue') }}" class="mt-6 inline-flex rounded-lg bg-[#E8DCC4] px-5 py-3 text-sm font-semibold text-[#171412] transition hover:bg-white">Browse the menu</a>
+                </section>
+            @else
+                <div class="grid gap-8 lg:grid-cols-3">
+                    <section aria-label="Cart items" class="space-y-5 lg:col-span-2">
+                        @foreach ($cartItems as $item)
+                            <article class="flex flex-col gap-5 rounded-2xl border border-[#3A302B] bg-[#201B18] p-5 sm:flex-row animate-fade-in-smooth delay-3">
+                                <a href="{{ route('pages.detail', $item['product']) }}" class="block shrink-0 overflow-hidden rounded-xl border border-[#3A302B] bg-[#171412] sm:w-48">
+                                    @if ($item['product']->image_path)
+                                        <img src="{{ asset('storage/'.$item['product']->image_path) }}" alt="{{ $item['product']->name }}" data-product-image class="h-48 w-full object-cover sm:h-full">
+                                    @else
+                                        <span class="flex h-48 items-center justify-center px-6 text-center text-sm text-[#A89F95] sm:w-48">Fresh from our kitchen</span>
+                                    @endif
+                                </a>
+
+                                <div class="flex min-w-0 flex-1 flex-col gap-4">
+                                    <div>
+                                        <p class="text-xs font-medium uppercase tracking-wider text-[#A89F95]">{{ $item['product']->category }}</p>
+                                        <h2 class="mt-1 font-serif text-2xl text-[#F3EFEA]">{{ $item['product']->name }}</h2>
+                                        <p class="mt-2 line-clamp-3 text-sm leading-6 text-[#A89F95]">{{ $item['product']->description }}</p>
+                                    </div>
+
+                                    <div class="mt-auto flex flex-wrap items-end justify-between gap-4">
+                                        <div>
+                                            <p class="text-xs text-[#A89F95]">Rp {{ number_format((float) $item['product']->price, 0, ',', '.') }} each</p>
+                                            <p class="mt-1 text-lg font-semibold text-[#E8DCC4]">Rp {{ number_format($item['lineTotal'], 0, ',', '.') }}</p>
+                                        </div>
+
+                                        <div class="flex flex-wrap items-end gap-3">
+                                            <form method="POST" action="{{ route('pages.cart.items.update', $item['product']) }}" class="flex items-end gap-2" novalidate>
+                                                @csrf
+                                                @method('PATCH')
+                                                <div>
+                                                    <label for="quantity-{{ $item['product']->id }}" class="mb-1 block text-xs text-[#A89F95]">Qty</label>
+                                                    <input id="quantity-{{ $item['product']->id }}" name="quantity[{{ $item['product']->id }}]" type="number" value="{{ old('quantity.'.$item['product']->id, $item['quantity']) }}" min="1" max="99" required
+                                                        class="w-20 rounded-lg border border-[#493C35] bg-[#171412] px-3 py-2 text-sm text-[#F3EFEA] focus:border-[#A8907D] focus:outline-none">
+                                                    @error('quantity.'.$item['product']->id)
+                                                        <p id="quantity-{{ $item['product']->id }}-error" role="alert" class="mt-2 text-xs text-red-300">{{ $message }}</p>
+                                                    @enderror
+                                                </div>
+                                                <button type="submit" class="rounded-lg border border-[#5C4335] px-3 py-2 text-sm text-[#F3EFEA] transition hover:bg-[#2A211C]">Update</button>
+                                            </form>
+
+                                            <form method="POST" action="{{ route('pages.cart.items.destroy', $item['product']) }}">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="rounded-lg px-3 py-2 text-sm text-[#D4C5B9] underline decoration-[#5C4335] underline-offset-4 transition hover:text-red-300">Remove</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        @endforeach
+                    </section>
+
+                    <aside class="h-fit rounded-2xl border border-[#3A302B] bg-[#201B18] p-6 lg:sticky lg:top-8 animate-fade-in-smooth delay-4">
+                        <h2 class="font-serif text-2xl text-[#F3EFEA]">Order summary</h2>
+                        <div class="mt-6 space-y-3 border-b border-dashed border-[#5C504A] pb-6 text-sm text-[#A89F95]">
+                            @foreach ($cartItems as $item)
+                                <div class="flex justify-between gap-4">
+                                    <span>{{ $item['product']->name }} × {{ $item['quantity'] }}</span>
+                                    <span class="shrink-0">Rp {{ number_format($item['lineTotal'], 0, ',', '.') }}</span>
+                                </div>
+                            @endforeach
+                        </div>
+                        <div class="mt-6 flex justify-between gap-4 text-lg font-semibold text-[#F3EFEA]">
+                            <span>Total</span>
+                            <span>Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
+                        </div>
+                        <p class="mt-2 text-xs leading-5 text-[#A89F95]">No payment will be collected.</p>
+                        <form method="POST" action="{{ route('pages.cart.checkout') }}" class="mt-6">
+                            @csrf
+                            <button type="submit" class="w-full rounded-xl bg-[#E8DCC4] px-5 py-4 text-center text-sm font-bold text-[#171412] transition hover:bg-white">Continue to checkout</button>
+                        </form>
+                    </aside>
                 </div>
-            </div>
-            
-            <div class="hidden md:flex space-x-10 text-sm text-[#A89F98]">
-                <a href="#" class="hover:text-[#D5C5B5] pb-1">Home</a>
-                <a href="#" class="hover:text-[#D5C5B5] pb-1">Categories</a>
-                <a href="#" class="hover:text-[#D5C5B5] pb-1">Search</a>
-                <a href="#" class="hover:text-[#D5C5B5] pb-1">History</a>
-                <a href="#" class="border-b border-[#D5C5B5] text-[#D5C5B5] pb-1">Cart</a>
-            </div>
-
-            <div class="flex gap-4">
-                <button class="bg-[#EBE2D5] text-[#1C1816] px-6 py-2 rounded-md font-semibold text-sm">Log-In</button>
-                <button class="bg-[#5C4535] text-[#EBE2D5] px-6 py-2 rounded-md font-semibold text-sm">Sign-Up</button>
-            </div>
-        </nav>
-
-        <!-- Title & Select All -->
-        <div class="mb-8 border-b border-[#3A302B] pb-4">
-            <h1 class="text-3xl font-semibold mb-4">Your Cart</h1>
-            <label class="flex items-center gap-3 cursor-pointer text-[#A89F98] hover:text-[#E8D8CE] transition w-max">
-                <input type="checkbox" class="w-5 h-5 accent-[#D5C5B5] bg-[#1E1917] border-[#3D332D] rounded cursor-pointer">
-                <span>Select All</span>
-            </label>
-        </div>
-
-        <!-- MAIN LAYOUT -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            
-            <!-- LEFT COLUMN: Cart Items (3 Buah) -->
-            <div class="lg:col-span-2 space-y-8">
-                
-                <!-- Item 1 -->
-                <div class="flex flex-col sm:flex-row gap-6 items-start bg-[#25201D] p-6 rounded-2xl border border-[#3A302B]">
-                    <div class="w-full sm:w-1/3">
-                        <img src="https://images.unsplash.com/photo-1555507036-ab1e4006a8a0?q=80&w=400&auto=format&fit=crop" alt="Croissant" class="w-full h-44 object-cover rounded-xl shadow-lg border border-[#3A302B]">
-                    </div>
-                    <div class="w-full sm:w-2/3 flex flex-col justify-between h-full">
-                        <div>
-                            <h2 class="text-2xl font-semibold mb-2">Croissant</h2>
-                            <p class="text-xs text-[#A89F98] leading-relaxed mb-4 line-clamp-3">
-                                Handcrafted with rich, layered French butter, our Almond Croissant features a golden, perfectly crisp exterior that yields to a tender, buttery interior.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-4 mt-auto">
-                            <span class="text-xl font-bold">$6.99</span>
-                            <div class="flex items-center gap-2">
-                                <button class="w-6 h-6 bg-[#EBE2D5] text-[#1C1816] rounded flex items-center justify-center font-bold">-</button>
-                                <input type="text" value="1" class="w-8 bg-transparent border border-[#3D332D] text-center rounded py-0.5 text-[#E8D8CE] focus:outline-none">
-                                <button class="w-6 h-6 bg-[#EBE2D5] text-[#1C1816] rounded flex items-center justify-center font-bold">+</button>
-                            </div>
-                            <button class="text-[#EBE2D5] hover:text-red-400 transition">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                            </button>
-                            <label class="flex items-center gap-2 cursor-pointer text-xs text-[#A89F98] ml-auto">
-                                <input type="checkbox" class="w-4 h-4 accent-[#D5C5B5] bg-[#1E1917] border-[#3D332D] rounded cursor-pointer">
-                                Confirm Order
-                            </label>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Item 2 -->
-                <div class="flex flex-col sm:flex-row gap-6 items-start bg-[#25201D] p-6 rounded-2xl border border-[#3A302B]">
-                    <div class="w-full sm:w-1/3">
-                        <img src="https://images.unsplash.com/photo-1555507036-ab1e4006a8a0?q=80&w=400&auto=format&fit=crop" alt="Croissant" class="w-full h-44 object-cover rounded-xl shadow-lg border border-[#3A302B]">
-                    </div>
-                    <div class="w-full sm:w-2/3 flex flex-col justify-between h-full">
-                        <div>
-                            <h2 class="text-2xl font-semibold mb-2">Croissant</h2>
-                            <p class="text-xs text-[#A89F98] leading-relaxed mb-4 line-clamp-3">
-                                Handcrafted with rich, layered French butter, our Almond Croissant features a golden, perfectly crisp exterior that yields to a tender, buttery interior.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-4 mt-auto">
-                            <span class="text-xl font-bold">$6.99</span>
-                            <div class="flex items-center gap-2">
-                                <button class="w-6 h-6 bg-[#EBE2D5] text-[#1C1816] rounded flex items-center justify-center font-bold">-</button>
-                                <input type="text" value="1" class="w-8 bg-transparent border border-[#3D332D] text-center rounded py-0.5 text-[#E8D8CE] focus:outline-none">
-                                <button class="w-6 h-6 bg-[#EBE2D5] text-[#1C1816] rounded flex items-center justify-center font-bold">+</button>
-                            </div>
-                            <button class="text-[#EBE2D5] hover:text-red-400 transition">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                            </button>
-                            <label class="flex items-center gap-2 cursor-pointer text-xs text-[#A89F98] ml-auto">
-                                <input type="checkbox" class="w-4 h-4 accent-[#D5C5B5] bg-[#1E1917] border-[#3D332D] rounded cursor-pointer">
-                                Confirm Order
-                            </label>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Item 3 -->
-                <div class="flex flex-col sm:flex-row gap-6 items-start bg-[#25201D] p-6 rounded-2xl border border-[#3A302B]">
-                    <div class="w-full sm:w-1/3">
-                        <img src="https://images.unsplash.com/photo-1555507036-ab1e4006a8a0?q=80&w=400&auto=format&fit=crop" alt="Croissant" class="w-full h-44 object-cover rounded-xl shadow-lg border border-[#3A302B]">
-                    </div>
-                    <div class="w-full sm:w-2/3 flex flex-col justify-between h-full">
-                        <div>
-                            <h2 class="text-2xl font-semibold mb-2">Croissant</h2>
-                            <p class="text-xs text-[#A89F98] leading-relaxed mb-4 line-clamp-3">
-                                Handcrafted with rich, layered French butter, our Almond Croissant features a golden, perfectly crisp exterior that yields to a tender, buttery interior.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-4 mt-auto">
-                            <span class="text-xl font-bold">$6.99</span>
-                            <div class="flex items-center gap-2">
-                                <button class="w-6 h-6 bg-[#EBE2D5] text-[#1C1816] rounded flex items-center justify-center font-bold">-</button>
-                                <input type="text" value="1" class="w-8 bg-transparent border border-[#3D332D] text-center rounded py-0.5 text-[#E8D8CE] focus:outline-none">
-                                <button class="w-6 h-6 bg-[#EBE2D5] text-[#1C1816] rounded flex items-center justify-center font-bold">+</button>
-                            </div>
-                            <button class="text-[#EBE2D5] hover:text-red-400 transition">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                            </button>
-                            <label class="flex items-center gap-2 cursor-pointer text-xs text-[#A89F98] ml-auto">
-                                <input type="checkbox" class="w-4 h-4 accent-[#D5C5B5] bg-[#1E1917] border-[#3D332D] rounded cursor-pointer">
-                                Confirm Order
-                            </label>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- RIGHT COLUMN: Payment Card -->
-            <div>
-                <div class="bg-[#25201D] p-8 rounded-2xl shadow-xl border border-[#3A302B] sticky top-8">
-                    <h2 class="text-2xl font-semibold mb-6">Payment</h2>
-                    
-                    <div class="space-y-4 mb-8 text-[#A89F98]">
-                        <div class="flex justify-between items-center">
-                            <span>Croissant (x3)</span>
-                            <span>--- $20.97</span>
-                        </div>
-                        <div class="flex justify-between items-center">
-                            <span>Tax</span>
-                            <span>--- $2.10</span>
-                        </div>
-                    </div>
-
-                    <hr class="border-t border-dashed border-[#5C504A] mb-8">
-
-                    <div class="flex justify-between items-center mb-10 text-[#E8D8CE]">
-                        <span class="text-xl">Total</span>
-                        <span class="text-xl">--- $23.07</span>
-                    </div>
-
-                    <a href="/checkout" class="block w-full text-center bg-[#EBE2D5] text-[#1C1816] py-4 rounded-xl text-lg font-bold hover:bg-[#D5C5B5] transition duration-300">
-                        Pay Now!
-                    </a>
-                </div>
-            </div>
-
-        </div>
-
+            @endif
+        </main>
     </div>
 </body>
 </html>

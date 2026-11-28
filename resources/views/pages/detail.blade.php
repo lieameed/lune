@@ -1,143 +1,96 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LUNE - Product Detail</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @keyframes fadeInSlideSlow {
-            0% { opacity: 0; transform: translateY(15px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in-smooth {
-            animation: fadeInSlideSlow 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            opacity: 0;
-        }
-        .delay-1 { animation-delay: 0.1s; }
-        .delay-2 { animation-delay: 0.2s; }
-    </style>
+    <title>{{ $product->name }} - LUNE</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-[#1C1613] text-[#F3EFEA] font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-[#6A4A3A] selection:text-white relative overflow-x-hidden">
+<body class="lune-page min-h-screen bg-[#171412] text-[#F3EFEA] antialiased">
+    <div class="lune-shell mx-auto w-full max-w-6xl px-5 py-5 md:px-8">
+        @include('components.storefront-navigation')
 
-    <div class="absolute top-10 left-10 w-[400px] h-[400px] border border-[#2D231E]/20 rounded-full pointer-events-none -z-10"></div>
-    <div class="absolute bottom-10 right-10 w-[600px] h-[600px] border border-[#2D231E]/20 rounded-full pointer-events-none -z-10"></div>
-
-    <div class="max-w-6xl mx-auto px-6 py-6 w-full flex flex-col justify-between flex-grow relative z-10">
-
-        <nav class="flex items-center justify-between pb-4 mb-8 border-b border-[#2D231E] animate-fade-in-smooth delay-1">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-full border border-[#3D302A] flex items-center justify-center bg-[#241C18]">
-                    <span class="text-sm"></span>
-                </div>
-            </div>
-
-            <div class="hidden md:flex items-center space-x-4 text-xs text-[#A09893]">
-                <a href="#" class="hover:text-white transition">Home</a>
-                <span class="text-[#3D302A]">|</span>
-                <a href="#" class="hover:text-white transition">Categories</a>
-                <span class="text-[#3D302A]">|</span>
-                <a href="#" class="text-white font-medium transition">Search</a>
-                <span class="text-[#3D302A]">|</span>
-                <a href="#" class="hover:text-white transition">History</a>
-                <span class="text-[#3D302A]">|</span>
-                <a href="#" class="hover:text-white transition">Cart</a>
-            </div>
-
-            <div class="flex items-center space-x-2">
-                <a href="#" class="px-5 py-2 bg-[#EFECE6] text-[#1C1613] text-xs font-medium rounded-full hover:bg-white transition shadow-sm">Log-in</a>
-                <a href="#" class="px-5 py-2 bg-[#3A2E28] text-[#EFECE6] text-xs font-medium rounded-full border border-[#4D3E36] hover:bg-[#4D3E36] transition">Sign-Up</a>
-            </div>
-        </nav>
-
-        <main class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12 animate-fade-in-smooth delay-2">
-            
-            <div class="lg:col-span-7 bg-[#2A211C] border border-[#3A2E28] rounded-2xl p-4 shadow-xl flex items-center justify-center overflow-hidden">
-                <div class="w-full h-[400px] md:h-[450px] rounded-xl overflow-hidden bg-[#16110E] relative flex items-center justify-center">
-                    <img src="{{ asset('img/crosiant.png') }}" alt="Croissant" class="w-full h-full object-cover">
-                </div>
-            </div>
-
-            <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
-                <div>
-                    <div class="flex justify-between items-start mb-3">
-                        <h1 class="text-2xl md:text-3xl font-bold font-serif text-white tracking-wide leading-snug">
-                            Flaky Toasted<br>Almond Croissant
-                        </h1>
-                        <span class="text-xl md:text-2xl font-bold text-white">$6.99</span>
+        <main class="mb-12">
+            <div class="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start">
+                <div class="space-y-6">
+                    <div class="aspect-square overflow-hidden rounded-2xl border border-[#3A302B] bg-[#201B18]">
+                    @if ($product->image_path)
+                        <img src="{{ asset('storage/'.$product->image_path) }}" alt="{{ $product->name }}" class="h-full w-full object-cover">
+                    @else
+                        <div class="flex h-full items-center justify-center text-sm text-[#A89F95]">Fresh from our kitchen</div>
+                    @endif
                     </div>
 
-                    <p class="text-[11px] leading-relaxed text-[#A09893] mb-6">
-                        Handcrafted with rich, layered French butter, our Almond Croissant features a golden, perfectly crisp exterior that yields to a tender, buttery interior. Filled with smooth almond cream, finished with crunchy toasted almond flakes, and dusted with powdered sugar, it pairs seamlessly with your favorite hot coffee or espresso.
-                    </p>
+                    <section aria-labelledby="reviews-title" class="border-t border-[#3A302B] pt-4">
+                        <h2 id="reviews-title" class="text-sm font-semibold text-[#F3EFEA]">Reviews</h2>
+                        <p class="mt-2 text-sm leading-6 text-[#A89F95]">No reviews have been added yet.</p>
+                    </section>
+                </div>
 
-                    <div class="grid grid-cols-3 gap-2 mb-6">
-                        <button class="py-2.5 px-3 bg-[#3A2E28] text-white text-[11px] font-medium rounded-lg border border-[#4D3E36] text-center shadow-inner">Sugar-Glazed</button>
-                        <button class="py-2.5 px-3 bg-[#241C18] hover:bg-[#3A2E28] text-[#A09893] hover:text-white text-[11px] font-medium rounded-lg border border-[#3A2E28] text-center transition">Chocolate-Drizzle</button>
-                        <button class="py-2.5 px-3 bg-[#241C18] hover:bg-[#3A2E28] text-[#A09893] hover:text-white text-[11px] font-medium rounded-lg border border-[#3A2E28] text-center transition">Maple-Syrup</button>
-                        <button class="py-2.5 px-3 bg-[#241C18] hover:bg-[#3A2E28] text-[#A09893] hover:text-white text-[11px] font-medium rounded-lg border border-[#3A2E28] text-center transition">Strawberry</button>
-                        <button class="py-2.5 px-3 bg-[#241C18] hover:bg-[#3A2E28] text-[#A09893] hover:text-white text-[11px] font-medium rounded-lg border border-[#3A2E28] text-center transition">Caramel</button>
-                        <button class="py-2.5 px-3 bg-[#241C18] hover:bg-[#3A2E28] text-[#A09893] hover:text-white text-[11px] font-medium rounded-lg border border-[#3A2E28] text-center transition">Mocha</button>
+                <section class="space-y-5">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                        <h1 class="lune-title max-w-sm font-sans text-2xl font-semibold leading-tight text-[#F3EFEA] md:text-3xl">{{ $product->name }}</h1>
+                        <p class="shrink-0 pt-1 text-lg font-semibold text-[#E8DCC4]">Rp {{ number_format((float) $product->price, 0, ',', '.') }}</p>
                     </div>
-                </div>
 
-                <div class="space-y-3">
-                    <button class="w-full py-3 bg-[#5A4134] hover:bg-[#6D4F3F] text-white text-xs font-semibold rounded-xl transition shadow-md">
-                        Add To Cart
-                    </button>
-                    <button class="w-full py-3 bg-[#EFECE6] hover:bg-white text-[#1C1613] text-xs font-semibold rounded-xl transition shadow-md">
-                        Buy Now!
-                    </button>
-                </div>
+                    <p class="text-sm leading-6 text-[#A89F95]">{{ $product->description }}</p>
+
+                    <div class="flex flex-wrap gap-2 border-y border-[#3A302B] py-4">
+                        <span class="rounded-full border border-[#493C35] px-4 py-2 text-sm text-[#D4C5B9]">{{ $product->category }}</span>
+                        @if ($product->is_new)
+                            <span class="rounded-full border border-[#493C35] px-4 py-2 text-sm text-[#D4C5B9]">New</span>
+                        @endif
+                    </div>
+
+                    @if (session('status'))
+                        <p role="status" class="rounded-lg border border-[#5C4335] bg-[#201B18] px-4 py-3 text-sm text-[#E8DCC4]">{{ session('status') }}</p>
+                    @endif
+
+                    <form method="POST" action="{{ route('pages.cart.items.store', $product) }}" class="space-y-4" novalidate>
+                        @csrf
+                        <div class="flex items-center gap-3">
+                            <label for="quantity" class="text-sm font-medium text-[#F3EFEA]">Quantity</label>
+                            <div>
+                                <input id="quantity" name="quantity" type="number" value="{{ old('quantity', 1) }}" min="1" max="99" required
+                                    class="w-24 rounded-lg border border-[#493C35] bg-[#171412] px-4 py-3 text-sm text-[#F3EFEA] focus:border-[#A8907D] focus:outline-none">
+                                @error('quantity')
+                                    <p id="quantity-error" role="alert" class="mt-2 text-sm text-red-300">{{ $message }}</p>
+                                @enderror
+                            </div>
+                        </div>
+                        <div class="grid gap-3 sm:grid-cols-2">
+                            <button type="submit" class="rounded-md border border-[#5C4335] px-5 py-3 text-sm font-semibold text-[#F3EFEA] transition hover:bg-[#2A211C]">
+                                Add to cart
+                            </button>
+                            <button type="submit" formaction="{{ route('pages.checkout.direct', $product) }}" class="rounded-md bg-[#E8DCC4] px-5 py-3 text-sm font-semibold text-[#171412] transition hover:bg-white">
+                                Buy now
+                            </button>
+                        </div>
+                    </form>
+
+                    <section aria-labelledby="related-products-title" class="border-t border-[#3A302B] pt-5">
+                        <h2 id="related-products-title" class="mb-4 text-base font-semibold text-[#F3EFEA]">More like this</h2>
+                        @if ($relatedProducts->isNotEmpty())
+                            <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                                @foreach ($relatedProducts as $relatedProduct)
+                                    <a href="{{ route('pages.detail', $relatedProduct) }}" aria-label="View {{ $relatedProduct->name }}"
+                                        class="group overflow-hidden rounded-xl border border-[#3A302B] bg-[#201B18] transition-colors hover:border-[#A8907D]">
+                                        @if ($relatedProduct->image_path)
+                                            <img src="{{ asset('storage/'.$relatedProduct->image_path) }}" alt="{{ $relatedProduct->name }}" class="aspect-square w-full bg-[#171412] object-cover">
+                                        @else
+                                            <span class="flex aspect-square items-center justify-center px-3 text-center text-xs text-[#A89F95]">Fresh from our kitchen</span>
+                                        @endif
+                                        <span class="block truncate px-3 py-2 text-sm text-[#D4C5B9] group-hover:text-[#F3EFEA]">{{ $relatedProduct->name }}</span>
+                                    </a>
+                                @endforeach
+                            </div>
+                        @else
+                            <p class="text-sm text-[#A89F95]">No related products available yet.</p>
+                        @endif
+                    </section>
+                </section>
             </div>
-
         </main>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10">
- 
-            <div class="lg:col-span-6">
-                <h2 class="text-xs font-bold text-white uppercase tracking-wider mb-4">More Like This:</h2>
-                <div class="flex space-x-4">
-                    <div class="w-32 h-24 bg-[#2A211C] border border-[#3A2E28] rounded-xl overflow-hidden flex items-center justify-center relative cursor-pointer hover:border-[#6A4A3A] transition">
-                        <img src="{{ asset('img/cosi.png') }}" alt="Similar Croissant" class="w-full h-full object-cover">
-                    </div>
-                    <div class="w-32 h-24 bg-[#2A211C] border border-[#3A2E28] rounded-xl overflow-hidden flex items-center justify-center relative cursor-pointer hover:border-[#6A4A3A] transition">
-                        <img src="{{ asset('img/cuso.png') }}" alt="Similar Croissant" class="w-full h-full object-cover">
-                    </div>
-                </div>
-            </div>
-
-            <div class="lg:col-span-6">
-                <h2 class="text-xs font-bold text-white uppercase tracking-wider mb-4">Reviews:</h2>
-                <div class="space-y-4">
-
-                    <div class="flex items-start space-x-3">
-                        <div class="w-8 h-8 rounded-full bg-[#3A2E28] flex items-center justify-center text-xs font-bold text-white overflow-hidden flex-shrink-0">
-                            
-                        </div>
-                        <div>
-                            <p class="text-xs font-bold text-white">Liameed</p>
-                            <div class="text-[10px] text-yellow-500 my-0.5">★★★★★</div>
-                            <p class="text-[11px] text-[#A09893]">Tasted So good!</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start space-x-3">
-                        <div class="w-8 h-8 rounded-full bg-[#3A2E28] flex items-center justify-center text-xs font-bold text-white overflow-hidden flex-shrink-0">
-                            
-                        </div>
-                        <div>
-                            <p class="text-xs font-bold text-white">Liameed</p>
-                            <div class="text-[10px] text-yellow-500 my-0.5">★★★★★</div>
-                            <p class="text-[11px] text-[#A09893]">So peak</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
     </div>
-
 </body>
 </html>
