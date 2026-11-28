@@ -31,6 +31,7 @@ class CustomOrderRequest extends FormRequest
             'flavor' => ['required', 'in:dark_chocolate,vanilla,matcha'],
             'portions' => ['required', 'string', 'max:120', 'regex:/\b[1-9]\d*\b/'],
             'description' => ['required', 'string', 'max:2000'],
+            'reference_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ];
     }
 

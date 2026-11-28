@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Http\UploadedFile;
+
 test('a custom order confirmation identifies the submitted email address', function () {
     $email = 'charlotte@example.com';
 
@@ -59,4 +61,22 @@ test('custom orders require a correctly formatted phone number and a numeric por
         ->assertSuccessful()
         ->assertSee('The phone number must follow the format +62 812 3456 7890.')
         ->assertSee('Estimated portions or size must include a positive number.');
+});
+
+test('custom orders reject non-image reference files', function () {
+    $this->from(route('pages.reserve'))
+        ->followingRedirects()
+        ->post(route('pages.reserve.submit'), [
+            'full_name' => 'Charlotte Windsor',
+            'email' => 'charlotte@example.com',
+            'phone' => '+62 812-3456-7890',
+            'event_type' => 'birthday',
+            'target_date' => today()->addDays(4)->toDateString(),
+            'flavor' => 'vanilla',
+            'portions' => '20 servings',
+            'description' => 'A vanilla cake with fresh flowers.',
+            'reference_image' => UploadedFile::fake()->create('reference.txt', 10, 'text/plain'),
+        ])
+        ->assertSuccessful()
+        ->assertSee('The reference image field must be an image.');
 });
